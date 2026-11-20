@@ -77,4 +77,7 @@ export const config: Config = {
     },
   ],
   plugins: [sass()],
+  testing: {
+    setupFilesAfterEnv: ['<rootDir>/setupJest.js'],
+  },
 };
