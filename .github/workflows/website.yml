@@ -22,9 +22,9 @@ jobs:
         uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
-          node-version: 26.x
-          cache: 'pnpm'
-          cache-dependency-path: 'pnpm-lock.yaml'
+          node-version: 24.x
+          cache: "pnpm"
+          cache-dependency-path: "pnpm-lock.yaml"
       - uses: ./.github/workflows/actions/build-website
         name: Build
 
@@ -38,9 +38,9 @@ jobs:
         uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
-          node-version: 26.x
-          cache: 'pnpm'
-          cache-dependency-path: 'pnpm-lock.yaml'
+          node-version: 24.x
+          cache: "pnpm"
+          cache-dependency-path: "pnpm-lock.yaml"
       - uses: ./.github/workflows/actions/deploy-website
         name: Deploy Website
         with:
@@ -59,4 +59,5 @@ jobs:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_TOKEN }}
           action: "close"
           app_location: "packages/website/out" # App source code path after unzipping the artifact
+
 
