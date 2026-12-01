@@ -25,6 +25,14 @@
 | `admiraltyFocus`  | Emitted when the radio button gains focus. | `CustomEvent<void>` |
 
 
+## Slots
+
+| Slot            | Description      |
+| --------------- | ---------------- |
+|                 | The default slot |
+| `"conditional"` |                  |
+
+
 ## CSS Custom Properties
 
 | Name                                         | Description                           |

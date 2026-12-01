@@ -36,6 +36,13 @@ A step component used within admiralty-progress-tracker to define individual ste
 | `summary`                | `summary`    | Optional summary text displayed below the title | `string`                                           | `undefined`  |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

@@ -13,6 +13,13 @@
 | `newTab` | `new-tab` | Whether to open the URL in a new tab.   | `boolean` | `false`     |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

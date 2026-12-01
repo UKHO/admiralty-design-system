@@ -45,7 +45,6 @@ export const config: Config = {
     },
     reactOutputTarget({
       outDir: '../react/lib/',
-      customElementsDir: 'dist/components',
       excludeComponents: [
         // only required by storybook example
         'admiralty-paginator-wrapper',

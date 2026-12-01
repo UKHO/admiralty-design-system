@@ -7,753 +7,818 @@
 
 /* eslint-disable */
 
-import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
-import { createComponent } from '@stencil/react-output-target/runtime';
-import { type AdmiraltyAutocompleteCustomEvent, type AdmiraltyCheckboxCustomEvent, type AdmiraltyFileInputCustomEvent, type AdmiraltyInputCustomEvent, type AdmiraltyProgressTrackerCustomEvent, type AdmiraltyRadioGroupCustomEvent, type AdmiraltySelectCustomEvent, type AdmiraltyTextareaCustomEvent, type AdmiraltyThemeToggleCustomEvent, type AutoCompleteChangeEventDetail, type CheckboxChangeEventDetail, type FileInputChangeEventDetail, type InputChangeEventDetail, type RadioGroupChangeEventDetail, type SelectChangeEventDetail, type StepNavigationDetail, type TextAreaChangeEventDetail, type ThemeToggleChangeEventDetail } from "@ukho/admiralty-core";
-import { AdmiraltyAutocompleteOption as AdmiraltyAutocompleteOptionElement, defineCustomElement as defineAdmiraltyAutocompleteOption } from "@ukho/admiralty-core/dist/components/admiralty-autocomplete-option.js";
-import { AdmiraltyAutocomplete as AdmiraltyAutocompleteElement, defineCustomElement as defineAdmiraltyAutocomplete } from "@ukho/admiralty-core/dist/components/admiralty-autocomplete.js";
-import { AdmiraltyBreadcrumb as AdmiraltyBreadcrumbElement, defineCustomElement as defineAdmiraltyBreadcrumb } from "@ukho/admiralty-core/dist/components/admiralty-breadcrumb.js";
-import { AdmiraltyBreadcrumbs as AdmiraltyBreadcrumbsElement, defineCustomElement as defineAdmiraltyBreadcrumbs } from "@ukho/admiralty-core/dist/components/admiralty-breadcrumbs.js";
-import { AdmiraltyButton as AdmiraltyButtonElement, defineCustomElement as defineAdmiraltyButton } from "@ukho/admiralty-core/dist/components/admiralty-button.js";
-import { AdmiraltyCard as AdmiraltyCardElement, defineCustomElement as defineAdmiraltyCard } from "@ukho/admiralty-core/dist/components/admiralty-card.js";
-import { AdmiraltyCheckbox as AdmiraltyCheckboxElement, defineCustomElement as defineAdmiraltyCheckbox } from "@ukho/admiralty-core/dist/components/admiralty-checkbox.js";
-import { AdmiraltyColourBlock as AdmiraltyColourBlockElement, defineCustomElement as defineAdmiraltyColourBlock } from "@ukho/admiralty-core/dist/components/admiralty-colour-block.js";
-import { AdmiraltyDialogue as AdmiraltyDialogueElement, defineCustomElement as defineAdmiraltyDialogue } from "@ukho/admiralty-core/dist/components/admiralty-dialogue.js";
-import { AdmiraltyErrorSummary as AdmiraltyErrorSummaryElement, defineCustomElement as defineAdmiraltyErrorSummary } from "@ukho/admiralty-core/dist/components/admiralty-error-summary.js";
-import { AdmiraltyExpansion as AdmiraltyExpansionElement, defineCustomElement as defineAdmiraltyExpansion } from "@ukho/admiralty-core/dist/components/admiralty-expansion.js";
-import { AdmiraltyFileInput as AdmiraltyFileInputElement, defineCustomElement as defineAdmiraltyFileInput } from "@ukho/admiralty-core/dist/components/admiralty-file-input.js";
-import { AdmiraltyFilterGroup as AdmiraltyFilterGroupElement, defineCustomElement as defineAdmiraltyFilterGroup } from "@ukho/admiralty-core/dist/components/admiralty-filter-group.js";
-import { AdmiraltyFilter as AdmiraltyFilterElement, defineCustomElement as defineAdmiraltyFilter } from "@ukho/admiralty-core/dist/components/admiralty-filter.js";
-import { AdmiraltyFooter as AdmiraltyFooterElement, defineCustomElement as defineAdmiraltyFooter } from "@ukho/admiralty-core/dist/components/admiralty-footer.js";
-import { AdmiraltyHeaderMenuItem as AdmiraltyHeaderMenuItemElement, defineCustomElement as defineAdmiraltyHeaderMenuItem } from "@ukho/admiralty-core/dist/components/admiralty-header-menu-item.js";
-import { AdmiraltyHeaderMenuLink as AdmiraltyHeaderMenuLinkElement, defineCustomElement as defineAdmiraltyHeaderMenuLink } from "@ukho/admiralty-core/dist/components/admiralty-header-menu-link.js";
-import { AdmiraltyHeaderProfile as AdmiraltyHeaderProfileElement, defineCustomElement as defineAdmiraltyHeaderProfile } from "@ukho/admiralty-core/dist/components/admiralty-header-profile.js";
-import { AdmiraltyHeaderSubMenuItem as AdmiraltyHeaderSubMenuItemElement, defineCustomElement as defineAdmiraltyHeaderSubMenuItem } from "@ukho/admiralty-core/dist/components/admiralty-header-sub-menu-item.js";
-import { AdmiraltyHeader as AdmiraltyHeaderElement, defineCustomElement as defineAdmiraltyHeader } from "@ukho/admiralty-core/dist/components/admiralty-header.js";
-import { AdmiraltyHint as AdmiraltyHintElement, defineCustomElement as defineAdmiraltyHint } from "@ukho/admiralty-core/dist/components/admiralty-hint.js";
-import { AdmiraltyHr as AdmiraltyHrElement, defineCustomElement as defineAdmiraltyHr } from "@ukho/admiralty-core/dist/components/admiralty-hr.js";
-import { AdmiraltyIconSideBarItem as AdmiraltyIconSideBarItemElement, defineCustomElement as defineAdmiraltyIconSideBarItem } from "@ukho/admiralty-core/dist/components/admiralty-icon-side-bar-item.js";
-import { AdmiraltyIconSideBar as AdmiraltyIconSideBarElement, defineCustomElement as defineAdmiraltyIconSideBar } from "@ukho/admiralty-core/dist/components/admiralty-icon-side-bar.js";
-import { AdmiraltyIcon as AdmiraltyIconElement, defineCustomElement as defineAdmiraltyIcon } from "@ukho/admiralty-core/dist/components/admiralty-icon.js";
-import { AdmiraltyInputInvalid as AdmiraltyInputInvalidElement, defineCustomElement as defineAdmiraltyInputInvalid } from "@ukho/admiralty-core/dist/components/admiralty-input-invalid.js";
-import { AdmiraltyInput as AdmiraltyInputElement, defineCustomElement as defineAdmiraltyInput } from "@ukho/admiralty-core/dist/components/admiralty-input.js";
-import { AdmiraltyLabel as AdmiraltyLabelElement, defineCustomElement as defineAdmiraltyLabel } from "@ukho/admiralty-core/dist/components/admiralty-label.js";
-import { AdmiraltyLink as AdmiraltyLinkElement, defineCustomElement as defineAdmiraltyLink } from "@ukho/admiralty-core/dist/components/admiralty-link.js";
-import { AdmiraltyModalDialog as AdmiraltyModalDialogElement, defineCustomElement as defineAdmiraltyModalDialog } from "@ukho/admiralty-core/dist/components/admiralty-modal-dialog.js";
-import { AdmiraltyPaginator as AdmiraltyPaginatorElement, defineCustomElement as defineAdmiraltyPaginator } from "@ukho/admiralty-core/dist/components/admiralty-paginator.js";
-import { AdmiraltyPhaseBanner as AdmiraltyPhaseBannerElement, defineCustomElement as defineAdmiraltyPhaseBanner } from "@ukho/admiralty-core/dist/components/admiralty-phase-banner.js";
-import { AdmiraltyPill as AdmiraltyPillElement, defineCustomElement as defineAdmiraltyPill } from "@ukho/admiralty-core/dist/components/admiralty-pill.js";
-import { AdmiraltyProgressBar as AdmiraltyProgressBarElement, defineCustomElement as defineAdmiraltyProgressBar } from "@ukho/admiralty-core/dist/components/admiralty-progress-bar.js";
-import { AdmiraltyProgressTrackerStep as AdmiraltyProgressTrackerStepElement, defineCustomElement as defineAdmiraltyProgressTrackerStep } from "@ukho/admiralty-core/dist/components/admiralty-progress-tracker-step.js";
-import { AdmiraltyProgressTracker as AdmiraltyProgressTrackerElement, defineCustomElement as defineAdmiraltyProgressTracker } from "@ukho/admiralty-core/dist/components/admiralty-progress-tracker.js";
-import { AdmiraltyRadioGroup as AdmiraltyRadioGroupElement, defineCustomElement as defineAdmiraltyRadioGroup } from "@ukho/admiralty-core/dist/components/admiralty-radio-group.js";
-import { AdmiraltyRadio as AdmiraltyRadioElement, defineCustomElement as defineAdmiraltyRadio } from "@ukho/admiralty-core/dist/components/admiralty-radio.js";
-import { AdmiraltyReadMore as AdmiraltyReadMoreElement, defineCustomElement as defineAdmiraltyReadMore } from "@ukho/admiralty-core/dist/components/admiralty-read-more.js";
-import { AdmiraltySelect as AdmiraltySelectElement, defineCustomElement as defineAdmiraltySelect } from "@ukho/admiralty-core/dist/components/admiralty-select.js";
-import { AdmiraltySideNavItem as AdmiraltySideNavItemElement, defineCustomElement as defineAdmiraltySideNavItem } from "@ukho/admiralty-core/dist/components/admiralty-side-nav-item.js";
-import { AdmiraltySideNav as AdmiraltySideNavElement, defineCustomElement as defineAdmiraltySideNav } from "@ukho/admiralty-core/dist/components/admiralty-side-nav.js";
-import { AdmiraltySkeleton as AdmiraltySkeletonElement, defineCustomElement as defineAdmiraltySkeleton } from "@ukho/admiralty-core/dist/components/admiralty-skeleton.js";
-import { AdmiraltySkipLink as AdmiraltySkipLinkElement, defineCustomElement as defineAdmiraltySkipLink } from "@ukho/admiralty-core/dist/components/admiralty-skip-link.js";
-import { AdmiraltyTabGroup as AdmiraltyTabGroupElement, defineCustomElement as defineAdmiraltyTabGroup } from "@ukho/admiralty-core/dist/components/admiralty-tab-group.js";
-import { AdmiraltyTab as AdmiraltyTabElement, defineCustomElement as defineAdmiraltyTab } from "@ukho/admiralty-core/dist/components/admiralty-tab.js";
-import { AdmiraltyTableBody as AdmiraltyTableBodyElement, defineCustomElement as defineAdmiraltyTableBody } from "@ukho/admiralty-core/dist/components/admiralty-table-body.js";
-import { AdmiraltyTableCell as AdmiraltyTableCellElement, defineCustomElement as defineAdmiraltyTableCell } from "@ukho/admiralty-core/dist/components/admiralty-table-cell.js";
-import { AdmiraltyTableHeaderCell as AdmiraltyTableHeaderCellElement, defineCustomElement as defineAdmiraltyTableHeaderCell } from "@ukho/admiralty-core/dist/components/admiralty-table-header-cell.js";
-import { AdmiraltyTableHeader as AdmiraltyTableHeaderElement, defineCustomElement as defineAdmiraltyTableHeader } from "@ukho/admiralty-core/dist/components/admiralty-table-header.js";
-import { AdmiraltyTableRow as AdmiraltyTableRowElement, defineCustomElement as defineAdmiraltyTableRow } from "@ukho/admiralty-core/dist/components/admiralty-table-row.js";
-import { AdmiraltyTable as AdmiraltyTableElement, defineCustomElement as defineAdmiraltyTable } from "@ukho/admiralty-core/dist/components/admiralty-table.js";
-import { AdmiraltyTextSideBarItem as AdmiraltyTextSideBarItemElement, defineCustomElement as defineAdmiraltyTextSideBarItem } from "@ukho/admiralty-core/dist/components/admiralty-text-side-bar-item.js";
-import { AdmiraltyTextSideBar as AdmiraltyTextSideBarElement, defineCustomElement as defineAdmiraltyTextSideBar } from "@ukho/admiralty-core/dist/components/admiralty-text-side-bar.js";
-import { AdmiraltyTextarea as AdmiraltyTextareaElement, defineCustomElement as defineAdmiraltyTextarea } from "@ukho/admiralty-core/dist/components/admiralty-textarea.js";
-import { AdmiraltyThemeToggle as AdmiraltyThemeToggleElement, defineCustomElement as defineAdmiraltyThemeToggle } from "@ukho/admiralty-core/dist/components/admiralty-theme-toggle.js";
-import { AdmiraltyTooltip as AdmiraltyTooltipElement, defineCustomElement as defineAdmiraltyTooltip } from "@ukho/admiralty-core/dist/components/admiralty-tooltip.js";
 import React from 'react';
+import { createComponent } from '@stencil/react-output-target/runtime';
+import type { Components } from '@ukho/admiralty-core/dist/components';
+import { AdmiraltyAutocomplete as AdmiraltyAutocompleteElement, defineCustomElement as defineAdmiraltyAutocomplete } from '@ukho/admiralty-core/dist/components/admiralty-autocomplete.js';
+import { AdmiraltyAutocompleteOption as AdmiraltyAutocompleteOptionElement, defineCustomElement as defineAdmiraltyAutocompleteOption } from '@ukho/admiralty-core/dist/components/admiralty-autocomplete-option.js';
+import { AdmiraltyBreadcrumb as AdmiraltyBreadcrumbElement, defineCustomElement as defineAdmiraltyBreadcrumb } from '@ukho/admiralty-core/dist/components/admiralty-breadcrumb.js';
+import { AdmiraltyBreadcrumbs as AdmiraltyBreadcrumbsElement, defineCustomElement as defineAdmiraltyBreadcrumbs } from '@ukho/admiralty-core/dist/components/admiralty-breadcrumbs.js';
+import { AdmiraltyButton as AdmiraltyButtonElement, defineCustomElement as defineAdmiraltyButton } from '@ukho/admiralty-core/dist/components/admiralty-button.js';
+import { AdmiraltyCard as AdmiraltyCardElement, defineCustomElement as defineAdmiraltyCard } from '@ukho/admiralty-core/dist/components/admiralty-card.js';
+import { AdmiraltyCheckbox as AdmiraltyCheckboxElement, defineCustomElement as defineAdmiraltyCheckbox } from '@ukho/admiralty-core/dist/components/admiralty-checkbox.js';
+import { AdmiraltyColourBlock as AdmiraltyColourBlockElement, defineCustomElement as defineAdmiraltyColourBlock } from '@ukho/admiralty-core/dist/components/admiralty-colour-block.js';
+import { AdmiraltyDialogue as AdmiraltyDialogueElement, defineCustomElement as defineAdmiraltyDialogue } from '@ukho/admiralty-core/dist/components/admiralty-dialogue.js';
+import { AdmiraltyErrorSummary as AdmiraltyErrorSummaryElement, defineCustomElement as defineAdmiraltyErrorSummary } from '@ukho/admiralty-core/dist/components/admiralty-error-summary.js';
+import { AdmiraltyExpansion as AdmiraltyExpansionElement, defineCustomElement as defineAdmiraltyExpansion } from '@ukho/admiralty-core/dist/components/admiralty-expansion.js';
+import { AdmiraltyFileInput as AdmiraltyFileInputElement, defineCustomElement as defineAdmiraltyFileInput } from '@ukho/admiralty-core/dist/components/admiralty-file-input.js';
+import { AdmiraltyFilter as AdmiraltyFilterElement, defineCustomElement as defineAdmiraltyFilter } from '@ukho/admiralty-core/dist/components/admiralty-filter.js';
+import { AdmiraltyFilterGroup as AdmiraltyFilterGroupElement, defineCustomElement as defineAdmiraltyFilterGroup } from '@ukho/admiralty-core/dist/components/admiralty-filter-group.js';
+import { AdmiraltyFooter as AdmiraltyFooterElement, defineCustomElement as defineAdmiraltyFooter } from '@ukho/admiralty-core/dist/components/admiralty-footer.js';
+import { AdmiraltyHeader as AdmiraltyHeaderElement, defineCustomElement as defineAdmiraltyHeader } from '@ukho/admiralty-core/dist/components/admiralty-header.js';
+import { AdmiraltyHeaderMenuItem as AdmiraltyHeaderMenuItemElement, defineCustomElement as defineAdmiraltyHeaderMenuItem } from '@ukho/admiralty-core/dist/components/admiralty-header-menu-item.js';
+import { AdmiraltyHeaderMenuLink as AdmiraltyHeaderMenuLinkElement, defineCustomElement as defineAdmiraltyHeaderMenuLink } from '@ukho/admiralty-core/dist/components/admiralty-header-menu-link.js';
+import { AdmiraltyHeaderProfile as AdmiraltyHeaderProfileElement, defineCustomElement as defineAdmiraltyHeaderProfile } from '@ukho/admiralty-core/dist/components/admiralty-header-profile.js';
+import { AdmiraltyHeaderSubMenuItem as AdmiraltyHeaderSubMenuItemElement, defineCustomElement as defineAdmiraltyHeaderSubMenuItem } from '@ukho/admiralty-core/dist/components/admiralty-header-sub-menu-item.js';
+import { AdmiraltyHint as AdmiraltyHintElement, defineCustomElement as defineAdmiraltyHint } from '@ukho/admiralty-core/dist/components/admiralty-hint.js';
+import { AdmiraltyHr as AdmiraltyHrElement, defineCustomElement as defineAdmiraltyHr } from '@ukho/admiralty-core/dist/components/admiralty-hr.js';
+import { AdmiraltyIcon as AdmiraltyIconElement, defineCustomElement as defineAdmiraltyIcon } from '@ukho/admiralty-core/dist/components/admiralty-icon.js';
+import { AdmiraltyIconSideBar as AdmiraltyIconSideBarElement, defineCustomElement as defineAdmiraltyIconSideBar } from '@ukho/admiralty-core/dist/components/admiralty-icon-side-bar.js';
+import { AdmiraltyIconSideBarItem as AdmiraltyIconSideBarItemElement, defineCustomElement as defineAdmiraltyIconSideBarItem } from '@ukho/admiralty-core/dist/components/admiralty-icon-side-bar-item.js';
+import { AdmiraltyInput as AdmiraltyInputElement, defineCustomElement as defineAdmiraltyInput } from '@ukho/admiralty-core/dist/components/admiralty-input.js';
+import { AdmiraltyInputInvalid as AdmiraltyInputInvalidElement, defineCustomElement as defineAdmiraltyInputInvalid } from '@ukho/admiralty-core/dist/components/admiralty-input-invalid.js';
+import { AdmiraltyLabel as AdmiraltyLabelElement, defineCustomElement as defineAdmiraltyLabel } from '@ukho/admiralty-core/dist/components/admiralty-label.js';
+import { AdmiraltyLink as AdmiraltyLinkElement, defineCustomElement as defineAdmiraltyLink } from '@ukho/admiralty-core/dist/components/admiralty-link.js';
+import { AdmiraltyModalDialog as AdmiraltyModalDialogElement, defineCustomElement as defineAdmiraltyModalDialog } from '@ukho/admiralty-core/dist/components/admiralty-modal-dialog.js';
+import { AdmiraltyPaginator as AdmiraltyPaginatorElement, defineCustomElement as defineAdmiraltyPaginator } from '@ukho/admiralty-core/dist/components/admiralty-paginator.js';
+import { AdmiraltyPhaseBanner as AdmiraltyPhaseBannerElement, defineCustomElement as defineAdmiraltyPhaseBanner } from '@ukho/admiralty-core/dist/components/admiralty-phase-banner.js';
+import { AdmiraltyPill as AdmiraltyPillElement, defineCustomElement as defineAdmiraltyPill } from '@ukho/admiralty-core/dist/components/admiralty-pill.js';
+import { AdmiraltyProgressBar as AdmiraltyProgressBarElement, defineCustomElement as defineAdmiraltyProgressBar } from '@ukho/admiralty-core/dist/components/admiralty-progress-bar.js';
+import { AdmiraltyProgressTracker as AdmiraltyProgressTrackerElement, defineCustomElement as defineAdmiraltyProgressTracker } from '@ukho/admiralty-core/dist/components/admiralty-progress-tracker.js';
+import { AdmiraltyProgressTrackerStep as AdmiraltyProgressTrackerStepElement, defineCustomElement as defineAdmiraltyProgressTrackerStep } from '@ukho/admiralty-core/dist/components/admiralty-progress-tracker-step.js';
+import { AdmiraltyRadio as AdmiraltyRadioElement, defineCustomElement as defineAdmiraltyRadio } from '@ukho/admiralty-core/dist/components/admiralty-radio.js';
+import { AdmiraltyRadioGroup as AdmiraltyRadioGroupElement, defineCustomElement as defineAdmiraltyRadioGroup } from '@ukho/admiralty-core/dist/components/admiralty-radio-group.js';
+import { AdmiraltyReadMore as AdmiraltyReadMoreElement, defineCustomElement as defineAdmiraltyReadMore } from '@ukho/admiralty-core/dist/components/admiralty-read-more.js';
+import { AdmiraltySelect as AdmiraltySelectElement, defineCustomElement as defineAdmiraltySelect } from '@ukho/admiralty-core/dist/components/admiralty-select.js';
+import { AdmiraltySideNav as AdmiraltySideNavElement, defineCustomElement as defineAdmiraltySideNav } from '@ukho/admiralty-core/dist/components/admiralty-side-nav.js';
+import { AdmiraltySideNavItem as AdmiraltySideNavItemElement, defineCustomElement as defineAdmiraltySideNavItem } from '@ukho/admiralty-core/dist/components/admiralty-side-nav-item.js';
+import { AdmiraltySkeleton as AdmiraltySkeletonElement, defineCustomElement as defineAdmiraltySkeleton } from '@ukho/admiralty-core/dist/components/admiralty-skeleton.js';
+import { AdmiraltySkipLink as AdmiraltySkipLinkElement, defineCustomElement as defineAdmiraltySkipLink } from '@ukho/admiralty-core/dist/components/admiralty-skip-link.js';
+import { AdmiraltyTab as AdmiraltyTabElement, defineCustomElement as defineAdmiraltyTab } from '@ukho/admiralty-core/dist/components/admiralty-tab.js';
+import { AdmiraltyTabGroup as AdmiraltyTabGroupElement, defineCustomElement as defineAdmiraltyTabGroup } from '@ukho/admiralty-core/dist/components/admiralty-tab-group.js';
+import { AdmiraltyTable as AdmiraltyTableElement, defineCustomElement as defineAdmiraltyTable } from '@ukho/admiralty-core/dist/components/admiralty-table.js';
+import { AdmiraltyTableBody as AdmiraltyTableBodyElement, defineCustomElement as defineAdmiraltyTableBody } from '@ukho/admiralty-core/dist/components/admiralty-table-body.js';
+import { AdmiraltyTableCell as AdmiraltyTableCellElement, defineCustomElement as defineAdmiraltyTableCell } from '@ukho/admiralty-core/dist/components/admiralty-table-cell.js';
+import { AdmiraltyTableHeader as AdmiraltyTableHeaderElement, defineCustomElement as defineAdmiraltyTableHeader } from '@ukho/admiralty-core/dist/components/admiralty-table-header.js';
+import { AdmiraltyTableHeaderCell as AdmiraltyTableHeaderCellElement, defineCustomElement as defineAdmiraltyTableHeaderCell } from '@ukho/admiralty-core/dist/components/admiralty-table-header-cell.js';
+import { AdmiraltyTableRow as AdmiraltyTableRowElement, defineCustomElement as defineAdmiraltyTableRow } from '@ukho/admiralty-core/dist/components/admiralty-table-row.js';
+import { AdmiraltyTextSideBar as AdmiraltyTextSideBarElement, defineCustomElement as defineAdmiraltyTextSideBar } from '@ukho/admiralty-core/dist/components/admiralty-text-side-bar.js';
+import { AdmiraltyTextSideBarItem as AdmiraltyTextSideBarItemElement, defineCustomElement as defineAdmiraltyTextSideBarItem } from '@ukho/admiralty-core/dist/components/admiralty-text-side-bar-item.js';
+import { AdmiraltyTextarea as AdmiraltyTextareaElement, defineCustomElement as defineAdmiraltyTextarea } from '@ukho/admiralty-core/dist/components/admiralty-textarea.js';
+import { AdmiraltyThemeToggle as AdmiraltyThemeToggleElement, defineCustomElement as defineAdmiraltyThemeToggle } from '@ukho/admiralty-core/dist/components/admiralty-theme-toggle.js';
+import { AdmiraltyTooltip as AdmiraltyTooltipElement, defineCustomElement as defineAdmiraltyTooltip } from '@ukho/admiralty-core/dist/components/admiralty-tooltip.js';
+import type { AutoCompleteChangeEventDetail, AdmiraltyAutocompleteCustomEvent, CheckboxChangeEventDetail, AdmiraltyCheckboxCustomEvent, AdmiraltyColourBlockCustomEvent, AdmiraltyExpansionCustomEvent, FileInputChangeEventDetail, AdmiraltyFileInputCustomEvent, AdmiraltyFilterCustomEvent, AdmiraltyHeaderCustomEvent, AdmiraltyHeaderMenuItemCustomEvent, AdmiraltyHeaderMenuLinkCustomEvent, AdmiraltyHeaderProfileCustomEvent, AdmiraltyHeaderSubMenuItemCustomEvent, AdmiraltyIconSideBarItemCustomEvent, InputChangeEventDetail, AdmiraltyInputCustomEvent, AdmiraltyPaginatorCustomEvent, StepNavigationDetail, AdmiraltyProgressTrackerCustomEvent, AdmiraltyRadioCustomEvent, RadioGroupChangeEventDetail, AdmiraltyRadioGroupCustomEvent, AdmiraltyReadMoreCustomEvent, SelectChangeEventDetail, AdmiraltySelectCustomEvent, AdmiraltySideNavItemCustomEvent, AdmiraltyTabGroupCustomEvent, AdmiraltyTableHeaderCellCustomEvent, AdmiraltyTextSideBarItemCustomEvent, TextAreaChangeEventDetail, AdmiraltyTextareaCustomEvent, ThemeToggleChangeEventDetail, AdmiraltyThemeToggleCustomEvent } from '@ukho/admiralty-core';
+import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
-type AdmiraltyAutocompleteEvents = { onAdmiraltyChange: EventName<AdmiraltyAutocompleteCustomEvent<AutoCompleteChangeEventDetail>> };
+export type AdmiraltyAutocompleteEvents = {
+  onAdmiraltyChange: EventName<AdmiraltyAutocompleteCustomEvent<AutoCompleteChangeEventDetail>>
+};
 
-export const AdmiraltyAutocomplete: StencilReactComponent<AdmiraltyAutocompleteElement, AdmiraltyAutocompleteEvents> = /*@__PURE__*/ createComponent<AdmiraltyAutocompleteElement, AdmiraltyAutocompleteEvents>({
+export const AdmiraltyAutocomplete: StencilReactComponent<AdmiraltyAutocompleteElement, AdmiraltyAutocompleteEvents, Components.AdmiraltyAutocomplete> = /*@__PURE__*/ createComponent<AdmiraltyAutocompleteElement, AdmiraltyAutocompleteEvents, Components.AdmiraltyAutocomplete>({
     tagName: 'admiralty-autocomplete',
     elementClass: AdmiraltyAutocompleteElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onAdmiraltyChange: 'admiraltyChange' } as AdmiraltyAutocompleteEvents,
-    defineCustomElement: defineAdmiraltyAutocomplete
+    events: {
+      onAdmiraltyChange: 'admiraltyChange'
+    } as AdmiraltyAutocompleteEvents,
+    defineCustomElement: defineAdmiraltyAutocomplete,
 });
 
-type AdmiraltyAutocompleteOptionEvents = NonNullable<unknown>;
+export type AdmiraltyAutocompleteOptionEvents = NonNullable<unknown>;
 
-export const AdmiraltyAutocompleteOption: StencilReactComponent<AdmiraltyAutocompleteOptionElement, AdmiraltyAutocompleteOptionEvents> = /*@__PURE__*/ createComponent<AdmiraltyAutocompleteOptionElement, AdmiraltyAutocompleteOptionEvents>({
+export const AdmiraltyAutocompleteOption: StencilReactComponent<AdmiraltyAutocompleteOptionElement, AdmiraltyAutocompleteOptionEvents, Components.AdmiraltyAutocompleteOption> = /*@__PURE__*/ createComponent<AdmiraltyAutocompleteOptionElement, AdmiraltyAutocompleteOptionEvents, Components.AdmiraltyAutocompleteOption>({
     tagName: 'admiralty-autocomplete-option',
     elementClass: AdmiraltyAutocompleteOptionElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyAutocompleteOptionEvents,
-    defineCustomElement: defineAdmiraltyAutocompleteOption
+    defineCustomElement: defineAdmiraltyAutocompleteOption,
 });
 
-type AdmiraltyBreadcrumbEvents = NonNullable<unknown>;
+export type AdmiraltyBreadcrumbEvents = NonNullable<unknown>;
 
-export const AdmiraltyBreadcrumb: StencilReactComponent<AdmiraltyBreadcrumbElement, AdmiraltyBreadcrumbEvents> = /*@__PURE__*/ createComponent<AdmiraltyBreadcrumbElement, AdmiraltyBreadcrumbEvents>({
+export const AdmiraltyBreadcrumb: StencilReactComponent<AdmiraltyBreadcrumbElement, AdmiraltyBreadcrumbEvents, Components.AdmiraltyBreadcrumb> = /*@__PURE__*/ createComponent<AdmiraltyBreadcrumbElement, AdmiraltyBreadcrumbEvents, Components.AdmiraltyBreadcrumb>({
     tagName: 'admiralty-breadcrumb',
     elementClass: AdmiraltyBreadcrumbElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyBreadcrumbEvents,
-    defineCustomElement: defineAdmiraltyBreadcrumb
+    defineCustomElement: defineAdmiraltyBreadcrumb,
 });
 
-type AdmiraltyBreadcrumbsEvents = NonNullable<unknown>;
+export type AdmiraltyBreadcrumbsEvents = NonNullable<unknown>;
 
-export const AdmiraltyBreadcrumbs: StencilReactComponent<AdmiraltyBreadcrumbsElement, AdmiraltyBreadcrumbsEvents> = /*@__PURE__*/ createComponent<AdmiraltyBreadcrumbsElement, AdmiraltyBreadcrumbsEvents>({
+export const AdmiraltyBreadcrumbs: StencilReactComponent<AdmiraltyBreadcrumbsElement, AdmiraltyBreadcrumbsEvents, Components.AdmiraltyBreadcrumbs> = /*@__PURE__*/ createComponent<AdmiraltyBreadcrumbsElement, AdmiraltyBreadcrumbsEvents, Components.AdmiraltyBreadcrumbs>({
     tagName: 'admiralty-breadcrumbs',
     elementClass: AdmiraltyBreadcrumbsElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyBreadcrumbsEvents,
-    defineCustomElement: defineAdmiraltyBreadcrumbs
+    defineCustomElement: defineAdmiraltyBreadcrumbs,
 });
 
-type AdmiraltyButtonEvents = NonNullable<unknown>;
+export type AdmiraltyButtonEvents = NonNullable<unknown>;
 
-export const AdmiraltyButton: StencilReactComponent<AdmiraltyButtonElement, AdmiraltyButtonEvents> = /*@__PURE__*/ createComponent<AdmiraltyButtonElement, AdmiraltyButtonEvents>({
+export const AdmiraltyButton: StencilReactComponent<AdmiraltyButtonElement, AdmiraltyButtonEvents, Components.AdmiraltyButton> = /*@__PURE__*/ createComponent<AdmiraltyButtonElement, AdmiraltyButtonEvents, Components.AdmiraltyButton>({
     tagName: 'admiralty-button',
     elementClass: AdmiraltyButtonElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyButtonEvents,
-    defineCustomElement: defineAdmiraltyButton
+    defineCustomElement: defineAdmiraltyButton,
 });
 
-type AdmiraltyCardEvents = NonNullable<unknown>;
+export type AdmiraltyCardEvents = NonNullable<unknown>;
 
-export const AdmiraltyCard: StencilReactComponent<AdmiraltyCardElement, AdmiraltyCardEvents> = /*@__PURE__*/ createComponent<AdmiraltyCardElement, AdmiraltyCardEvents>({
+export const AdmiraltyCard: StencilReactComponent<AdmiraltyCardElement, AdmiraltyCardEvents, Components.AdmiraltyCard> = /*@__PURE__*/ createComponent<AdmiraltyCardElement, AdmiraltyCardEvents, Components.AdmiraltyCard>({
     tagName: 'admiralty-card',
     elementClass: AdmiraltyCardElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyCardEvents,
-    defineCustomElement: defineAdmiraltyCard
+    defineCustomElement: defineAdmiraltyCard,
 });
 
-type AdmiraltyCheckboxEvents = {
-    onAdmiraltyChange: EventName<AdmiraltyCheckboxCustomEvent<CheckboxChangeEventDetail>>,
-    onCheckboxFocus: EventName<AdmiraltyCheckboxCustomEvent<FocusEvent>>,
-    onCheckboxBlur: EventName<AdmiraltyCheckboxCustomEvent<FocusEvent>>
+export type AdmiraltyCheckboxEvents = {
+  onAdmiraltyChange: EventName<AdmiraltyCheckboxCustomEvent<CheckboxChangeEventDetail>>,
+  onCheckboxFocus: EventName<AdmiraltyCheckboxCustomEvent<FocusEvent>>,
+  onCheckboxBlur: EventName<AdmiraltyCheckboxCustomEvent<FocusEvent>>
 };
 
-export const AdmiraltyCheckbox: StencilReactComponent<AdmiraltyCheckboxElement, AdmiraltyCheckboxEvents> = /*@__PURE__*/ createComponent<AdmiraltyCheckboxElement, AdmiraltyCheckboxEvents>({
+export const AdmiraltyCheckbox: StencilReactComponent<AdmiraltyCheckboxElement, AdmiraltyCheckboxEvents, Components.AdmiraltyCheckbox> = /*@__PURE__*/ createComponent<AdmiraltyCheckboxElement, AdmiraltyCheckboxEvents, Components.AdmiraltyCheckbox>({
     tagName: 'admiralty-checkbox',
     elementClass: AdmiraltyCheckboxElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onAdmiraltyChange: 'admiraltyChange',
-        onCheckboxFocus: 'checkboxFocus',
-        onCheckboxBlur: 'checkboxBlur'
+      onAdmiraltyChange: 'admiraltyChange',
+      onCheckboxFocus: 'checkboxFocus',
+      onCheckboxBlur: 'checkboxBlur'
     } as AdmiraltyCheckboxEvents,
-    defineCustomElement: defineAdmiraltyCheckbox
+    defineCustomElement: defineAdmiraltyCheckbox,
 });
 
-type AdmiraltyColourBlockEvents = { onColourBlockLinkClicked: EventName<CustomEvent<string>> };
+export type AdmiraltyColourBlockEvents = {
+  onColourBlockLinkClicked: EventName<AdmiraltyColourBlockCustomEvent<string>>
+};
 
-export const AdmiraltyColourBlock: StencilReactComponent<AdmiraltyColourBlockElement, AdmiraltyColourBlockEvents> = /*@__PURE__*/ createComponent<AdmiraltyColourBlockElement, AdmiraltyColourBlockEvents>({
+export const AdmiraltyColourBlock: StencilReactComponent<AdmiraltyColourBlockElement, AdmiraltyColourBlockEvents, Components.AdmiraltyColourBlock> = /*@__PURE__*/ createComponent<AdmiraltyColourBlockElement, AdmiraltyColourBlockEvents, Components.AdmiraltyColourBlock>({
     tagName: 'admiralty-colour-block',
     elementClass: AdmiraltyColourBlockElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onColourBlockLinkClicked: 'colourBlockLinkClicked' } as AdmiraltyColourBlockEvents,
-    defineCustomElement: defineAdmiraltyColourBlock
+    events: {
+      onColourBlockLinkClicked: 'colourBlockLinkClicked'
+    } as AdmiraltyColourBlockEvents,
+    defineCustomElement: defineAdmiraltyColourBlock,
 });
 
-type AdmiraltyDialogueEvents = NonNullable<unknown>;
+export type AdmiraltyDialogueEvents = NonNullable<unknown>;
 
-export const AdmiraltyDialogue: StencilReactComponent<AdmiraltyDialogueElement, AdmiraltyDialogueEvents> = /*@__PURE__*/ createComponent<AdmiraltyDialogueElement, AdmiraltyDialogueEvents>({
+export const AdmiraltyDialogue: StencilReactComponent<AdmiraltyDialogueElement, AdmiraltyDialogueEvents, Components.AdmiraltyDialogue> = /*@__PURE__*/ createComponent<AdmiraltyDialogueElement, AdmiraltyDialogueEvents, Components.AdmiraltyDialogue>({
     tagName: 'admiralty-dialogue',
     elementClass: AdmiraltyDialogueElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyDialogueEvents,
-    defineCustomElement: defineAdmiraltyDialogue
+    defineCustomElement: defineAdmiraltyDialogue,
 });
 
-type AdmiraltyErrorSummaryEvents = NonNullable<unknown>;
+export type AdmiraltyErrorSummaryEvents = NonNullable<unknown>;
 
-export const AdmiraltyErrorSummary: StencilReactComponent<AdmiraltyErrorSummaryElement, AdmiraltyErrorSummaryEvents> = /*@__PURE__*/ createComponent<AdmiraltyErrorSummaryElement, AdmiraltyErrorSummaryEvents>({
+export const AdmiraltyErrorSummary: StencilReactComponent<AdmiraltyErrorSummaryElement, AdmiraltyErrorSummaryEvents, Components.AdmiraltyErrorSummary> = /*@__PURE__*/ createComponent<AdmiraltyErrorSummaryElement, AdmiraltyErrorSummaryEvents, Components.AdmiraltyErrorSummary>({
     tagName: 'admiralty-error-summary',
     elementClass: AdmiraltyErrorSummaryElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyErrorSummaryEvents,
-    defineCustomElement: defineAdmiraltyErrorSummary
+    defineCustomElement: defineAdmiraltyErrorSummary,
 });
 
-type AdmiraltyExpansionEvents = { onToggled: EventName<CustomEvent<boolean>> };
+export type AdmiraltyExpansionEvents = {
+  onToggled: EventName<AdmiraltyExpansionCustomEvent<boolean>>
+};
 
-export const AdmiraltyExpansion: StencilReactComponent<AdmiraltyExpansionElement, AdmiraltyExpansionEvents> = /*@__PURE__*/ createComponent<AdmiraltyExpansionElement, AdmiraltyExpansionEvents>({
+export const AdmiraltyExpansion: StencilReactComponent<AdmiraltyExpansionElement, AdmiraltyExpansionEvents, Components.AdmiraltyExpansion> = /*@__PURE__*/ createComponent<AdmiraltyExpansionElement, AdmiraltyExpansionEvents, Components.AdmiraltyExpansion>({
     tagName: 'admiralty-expansion',
     elementClass: AdmiraltyExpansionElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onToggled: 'toggled' } as AdmiraltyExpansionEvents,
-    defineCustomElement: defineAdmiraltyExpansion
+    events: {
+      onToggled: 'toggled'
+    } as AdmiraltyExpansionEvents,
+    defineCustomElement: defineAdmiraltyExpansion,
 });
 
-type AdmiraltyFileInputEvents = { onFileInputChange: EventName<AdmiraltyFileInputCustomEvent<FileInputChangeEventDetail>> };
+export type AdmiraltyFileInputEvents = {
+  onFileInputChange: EventName<AdmiraltyFileInputCustomEvent<FileInputChangeEventDetail>>
+};
 
-export const AdmiraltyFileInput: StencilReactComponent<AdmiraltyFileInputElement, AdmiraltyFileInputEvents> = /*@__PURE__*/ createComponent<AdmiraltyFileInputElement, AdmiraltyFileInputEvents>({
+export const AdmiraltyFileInput: StencilReactComponent<AdmiraltyFileInputElement, AdmiraltyFileInputEvents, Components.AdmiraltyFileInput> = /*@__PURE__*/ createComponent<AdmiraltyFileInputElement, AdmiraltyFileInputEvents, Components.AdmiraltyFileInput>({
     tagName: 'admiralty-file-input',
     elementClass: AdmiraltyFileInputElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onFileInputChange: 'fileInputChange' } as AdmiraltyFileInputEvents,
-    defineCustomElement: defineAdmiraltyFileInput
+    events: {
+      onFileInputChange: 'fileInputChange'
+    } as AdmiraltyFileInputEvents,
+    defineCustomElement: defineAdmiraltyFileInput,
 });
 
-type AdmiraltyFilterEvents = {
-    onFilterCleared: EventName<CustomEvent<void>>,
-    onFilterApplied: EventName<CustomEvent<void>>
+export type AdmiraltyFilterEvents = {
+  onFilterCleared: EventName<AdmiraltyFilterCustomEvent<void>>,
+  onFilterApplied: EventName<AdmiraltyFilterCustomEvent<void>>
 };
 
-export const AdmiraltyFilter: StencilReactComponent<AdmiraltyFilterElement, AdmiraltyFilterEvents> = /*@__PURE__*/ createComponent<AdmiraltyFilterElement, AdmiraltyFilterEvents>({
+export const AdmiraltyFilter: StencilReactComponent<AdmiraltyFilterElement, AdmiraltyFilterEvents, Components.AdmiraltyFilter> = /*@__PURE__*/ createComponent<AdmiraltyFilterElement, AdmiraltyFilterEvents, Components.AdmiraltyFilter>({
     tagName: 'admiralty-filter',
     elementClass: AdmiraltyFilterElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onFilterCleared: 'filterCleared',
-        onFilterApplied: 'filterApplied'
+      onFilterCleared: 'filterCleared',
+      onFilterApplied: 'filterApplied'
     } as AdmiraltyFilterEvents,
-    defineCustomElement: defineAdmiraltyFilter
+    defineCustomElement: defineAdmiraltyFilter,
 });
 
-type AdmiraltyFilterGroupEvents = NonNullable<unknown>;
+export type AdmiraltyFilterGroupEvents = NonNullable<unknown>;
 
-export const AdmiraltyFilterGroup: StencilReactComponent<AdmiraltyFilterGroupElement, AdmiraltyFilterGroupEvents> = /*@__PURE__*/ createComponent<AdmiraltyFilterGroupElement, AdmiraltyFilterGroupEvents>({
+export const AdmiraltyFilterGroup: StencilReactComponent<AdmiraltyFilterGroupElement, AdmiraltyFilterGroupEvents, Components.AdmiraltyFilterGroup> = /*@__PURE__*/ createComponent<AdmiraltyFilterGroupElement, AdmiraltyFilterGroupEvents, Components.AdmiraltyFilterGroup>({
     tagName: 'admiralty-filter-group',
     elementClass: AdmiraltyFilterGroupElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyFilterGroupEvents,
-    defineCustomElement: defineAdmiraltyFilterGroup
+    defineCustomElement: defineAdmiraltyFilterGroup,
 });
 
-type AdmiraltyFooterEvents = NonNullable<unknown>;
+export type AdmiraltyFooterEvents = NonNullable<unknown>;
 
-export const AdmiraltyFooter: StencilReactComponent<AdmiraltyFooterElement, AdmiraltyFooterEvents> = /*@__PURE__*/ createComponent<AdmiraltyFooterElement, AdmiraltyFooterEvents>({
+export const AdmiraltyFooter: StencilReactComponent<AdmiraltyFooterElement, AdmiraltyFooterEvents, Components.AdmiraltyFooter> = /*@__PURE__*/ createComponent<AdmiraltyFooterElement, AdmiraltyFooterEvents, Components.AdmiraltyFooter>({
     tagName: 'admiralty-footer',
     elementClass: AdmiraltyFooterElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyFooterEvents,
-    defineCustomElement: defineAdmiraltyFooter
+    defineCustomElement: defineAdmiraltyFooter,
 });
 
-type AdmiraltyHeaderEvents = { onTitledClicked: EventName<CustomEvent<string>> };
+export type AdmiraltyHeaderEvents = {
+  onTitledClicked: EventName<AdmiraltyHeaderCustomEvent<string>>
+};
 
-export const AdmiraltyHeader: StencilReactComponent<AdmiraltyHeaderElement, AdmiraltyHeaderEvents> = /*@__PURE__*/ createComponent<AdmiraltyHeaderElement, AdmiraltyHeaderEvents>({
+export const AdmiraltyHeader: StencilReactComponent<AdmiraltyHeaderElement, AdmiraltyHeaderEvents, Components.AdmiraltyHeader> = /*@__PURE__*/ createComponent<AdmiraltyHeaderElement, AdmiraltyHeaderEvents, Components.AdmiraltyHeader>({
     tagName: 'admiralty-header',
     elementClass: AdmiraltyHeaderElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onTitledClicked: 'titledClicked' } as AdmiraltyHeaderEvents,
-    defineCustomElement: defineAdmiraltyHeader
+    events: {
+      onTitledClicked: 'titledClicked'
+    } as AdmiraltyHeaderEvents,
+    defineCustomElement: defineAdmiraltyHeader,
 });
 
-type AdmiraltyHeaderMenuItemEvents = { onMenuItemClick: EventName<CustomEvent<void>> };
+export type AdmiraltyHeaderMenuItemEvents = {
+  onMenuItemClick: EventName<AdmiraltyHeaderMenuItemCustomEvent<void>>
+};
 
-export const AdmiraltyHeaderMenuItem: StencilReactComponent<AdmiraltyHeaderMenuItemElement, AdmiraltyHeaderMenuItemEvents> = /*@__PURE__*/ createComponent<AdmiraltyHeaderMenuItemElement, AdmiraltyHeaderMenuItemEvents>({
+export const AdmiraltyHeaderMenuItem: StencilReactComponent<AdmiraltyHeaderMenuItemElement, AdmiraltyHeaderMenuItemEvents, Components.AdmiraltyHeaderMenuItem> = /*@__PURE__*/ createComponent<AdmiraltyHeaderMenuItemElement, AdmiraltyHeaderMenuItemEvents, Components.AdmiraltyHeaderMenuItem>({
     tagName: 'admiralty-header-menu-item',
     elementClass: AdmiraltyHeaderMenuItemElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onMenuItemClick: 'menuItemClick' } as AdmiraltyHeaderMenuItemEvents,
-    defineCustomElement: defineAdmiraltyHeaderMenuItem
+    events: {
+      onMenuItemClick: 'menuItemClick'
+    } as AdmiraltyHeaderMenuItemEvents,
+    defineCustomElement: defineAdmiraltyHeaderMenuItem,
 });
 
-type AdmiraltyHeaderMenuLinkEvents = { onMenuItemClick: EventName<CustomEvent<void>> };
+export type AdmiraltyHeaderMenuLinkEvents = {
+  onMenuItemClick: EventName<AdmiraltyHeaderMenuLinkCustomEvent<void>>
+};
 
-export const AdmiraltyHeaderMenuLink: StencilReactComponent<AdmiraltyHeaderMenuLinkElement, AdmiraltyHeaderMenuLinkEvents> = /*@__PURE__*/ createComponent<AdmiraltyHeaderMenuLinkElement, AdmiraltyHeaderMenuLinkEvents>({
+export const AdmiraltyHeaderMenuLink: StencilReactComponent<AdmiraltyHeaderMenuLinkElement, AdmiraltyHeaderMenuLinkEvents, Components.AdmiraltyHeaderMenuLink> = /*@__PURE__*/ createComponent<AdmiraltyHeaderMenuLinkElement, AdmiraltyHeaderMenuLinkEvents, Components.AdmiraltyHeaderMenuLink>({
     tagName: 'admiralty-header-menu-link',
     elementClass: AdmiraltyHeaderMenuLinkElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onMenuItemClick: 'menuItemClick' } as AdmiraltyHeaderMenuLinkEvents,
-    defineCustomElement: defineAdmiraltyHeaderMenuLink
+    events: {
+      onMenuItemClick: 'menuItemClick'
+    } as AdmiraltyHeaderMenuLinkEvents,
+    defineCustomElement: defineAdmiraltyHeaderMenuLink,
 });
 
-type AdmiraltyHeaderProfileEvents = {
-    onSignInClicked: EventName<CustomEvent<void>>,
-    onYourAccountClicked: EventName<CustomEvent<void>>,
-    onSignOutClicked: EventName<CustomEvent<void>>
+export type AdmiraltyHeaderProfileEvents = {
+  onSignInClicked: EventName<AdmiraltyHeaderProfileCustomEvent<void>>,
+  onYourAccountClicked: EventName<AdmiraltyHeaderProfileCustomEvent<void>>,
+  onSignOutClicked: EventName<AdmiraltyHeaderProfileCustomEvent<void>>
 };
 
-export const AdmiraltyHeaderProfile: StencilReactComponent<AdmiraltyHeaderProfileElement, AdmiraltyHeaderProfileEvents> = /*@__PURE__*/ createComponent<AdmiraltyHeaderProfileElement, AdmiraltyHeaderProfileEvents>({
+export const AdmiraltyHeaderProfile: StencilReactComponent<AdmiraltyHeaderProfileElement, AdmiraltyHeaderProfileEvents, Components.AdmiraltyHeaderProfile> = /*@__PURE__*/ createComponent<AdmiraltyHeaderProfileElement, AdmiraltyHeaderProfileEvents, Components.AdmiraltyHeaderProfile>({
     tagName: 'admiralty-header-profile',
     elementClass: AdmiraltyHeaderProfileElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onSignInClicked: 'signInClicked',
-        onYourAccountClicked: 'yourAccountClicked',
-        onSignOutClicked: 'signOutClicked'
+      onSignInClicked: 'signInClicked',
+      onYourAccountClicked: 'yourAccountClicked',
+      onSignOutClicked: 'signOutClicked'
     } as AdmiraltyHeaderProfileEvents,
-    defineCustomElement: defineAdmiraltyHeaderProfile
+    defineCustomElement: defineAdmiraltyHeaderProfile,
 });
 
-type AdmiraltyHeaderSubMenuItemEvents = { onSubMenuItemClick: EventName<CustomEvent<string>> };
+export type AdmiraltyHeaderSubMenuItemEvents = {
+  onSubMenuItemClick: EventName<AdmiraltyHeaderSubMenuItemCustomEvent<string>>
+};
 
-export const AdmiraltyHeaderSubMenuItem: StencilReactComponent<AdmiraltyHeaderSubMenuItemElement, AdmiraltyHeaderSubMenuItemEvents> = /*@__PURE__*/ createComponent<AdmiraltyHeaderSubMenuItemElement, AdmiraltyHeaderSubMenuItemEvents>({
+export const AdmiraltyHeaderSubMenuItem: StencilReactComponent<AdmiraltyHeaderSubMenuItemElement, AdmiraltyHeaderSubMenuItemEvents, Components.AdmiraltyHeaderSubMenuItem> = /*@__PURE__*/ createComponent<AdmiraltyHeaderSubMenuItemElement, AdmiraltyHeaderSubMenuItemEvents, Components.AdmiraltyHeaderSubMenuItem>({
     tagName: 'admiralty-header-sub-menu-item',
     elementClass: AdmiraltyHeaderSubMenuItemElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onSubMenuItemClick: 'subMenuItemClick' } as AdmiraltyHeaderSubMenuItemEvents,
-    defineCustomElement: defineAdmiraltyHeaderSubMenuItem
+    events: {
+      onSubMenuItemClick: 'subMenuItemClick'
+    } as AdmiraltyHeaderSubMenuItemEvents,
+    defineCustomElement: defineAdmiraltyHeaderSubMenuItem,
 });
 
-type AdmiraltyHintEvents = NonNullable<unknown>;
+export type AdmiraltyHintEvents = NonNullable<unknown>;
 
-export const AdmiraltyHint: StencilReactComponent<AdmiraltyHintElement, AdmiraltyHintEvents> = /*@__PURE__*/ createComponent<AdmiraltyHintElement, AdmiraltyHintEvents>({
+export const AdmiraltyHint: StencilReactComponent<AdmiraltyHintElement, AdmiraltyHintEvents, Components.AdmiraltyHint> = /*@__PURE__*/ createComponent<AdmiraltyHintElement, AdmiraltyHintEvents, Components.AdmiraltyHint>({
     tagName: 'admiralty-hint',
     elementClass: AdmiraltyHintElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyHintEvents,
-    defineCustomElement: defineAdmiraltyHint
+    defineCustomElement: defineAdmiraltyHint,
 });
 
-type AdmiraltyHrEvents = NonNullable<unknown>;
+export type AdmiraltyHrEvents = NonNullable<unknown>;
 
-export const AdmiraltyHr: StencilReactComponent<AdmiraltyHrElement, AdmiraltyHrEvents> = /*@__PURE__*/ createComponent<AdmiraltyHrElement, AdmiraltyHrEvents>({
+export const AdmiraltyHr: StencilReactComponent<AdmiraltyHrElement, AdmiraltyHrEvents, Components.AdmiraltyHr> = /*@__PURE__*/ createComponent<AdmiraltyHrElement, AdmiraltyHrEvents, Components.AdmiraltyHr>({
     tagName: 'admiralty-hr',
     elementClass: AdmiraltyHrElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyHrEvents,
-    defineCustomElement: defineAdmiraltyHr
+    defineCustomElement: defineAdmiraltyHr,
 });
 
-type AdmiraltyIconEvents = NonNullable<unknown>;
+export type AdmiraltyIconEvents = NonNullable<unknown>;
 
-export const AdmiraltyIcon: StencilReactComponent<AdmiraltyIconElement, AdmiraltyIconEvents> = /*@__PURE__*/ createComponent<AdmiraltyIconElement, AdmiraltyIconEvents>({
+export const AdmiraltyIcon: StencilReactComponent<AdmiraltyIconElement, AdmiraltyIconEvents, Components.AdmiraltyIcon> = /*@__PURE__*/ createComponent<AdmiraltyIconElement, AdmiraltyIconEvents, Components.AdmiraltyIcon>({
     tagName: 'admiralty-icon',
     elementClass: AdmiraltyIconElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyIconEvents,
-    defineCustomElement: defineAdmiraltyIcon
+    defineCustomElement: defineAdmiraltyIcon,
 });
 
-type AdmiraltyIconSideBarEvents = NonNullable<unknown>;
+export type AdmiraltyIconSideBarEvents = NonNullable<unknown>;
 
-export const AdmiraltyIconSideBar: StencilReactComponent<AdmiraltyIconSideBarElement, AdmiraltyIconSideBarEvents> = /*@__PURE__*/ createComponent<AdmiraltyIconSideBarElement, AdmiraltyIconSideBarEvents>({
+export const AdmiraltyIconSideBar: StencilReactComponent<AdmiraltyIconSideBarElement, AdmiraltyIconSideBarEvents, Components.AdmiraltyIconSideBar> = /*@__PURE__*/ createComponent<AdmiraltyIconSideBarElement, AdmiraltyIconSideBarEvents, Components.AdmiraltyIconSideBar>({
     tagName: 'admiralty-icon-side-bar',
     elementClass: AdmiraltyIconSideBarElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyIconSideBarEvents,
-    defineCustomElement: defineAdmiraltyIconSideBar
+    defineCustomElement: defineAdmiraltyIconSideBar,
 });
 
-type AdmiraltyIconSideBarItemEvents = {
-    onToggled: EventName<CustomEvent<boolean>>,
-    onIconSideBarItemClick: EventName<CustomEvent<string>>
+export type AdmiraltyIconSideBarItemEvents = {
+  onToggled: EventName<AdmiraltyIconSideBarItemCustomEvent<boolean>>,
+  onIconSideBarItemClick: EventName<AdmiraltyIconSideBarItemCustomEvent<string>>
 };
 
-export const AdmiraltyIconSideBarItem: StencilReactComponent<AdmiraltyIconSideBarItemElement, AdmiraltyIconSideBarItemEvents> = /*@__PURE__*/ createComponent<AdmiraltyIconSideBarItemElement, AdmiraltyIconSideBarItemEvents>({
+export const AdmiraltyIconSideBarItem: StencilReactComponent<AdmiraltyIconSideBarItemElement, AdmiraltyIconSideBarItemEvents, Components.AdmiraltyIconSideBarItem> = /*@__PURE__*/ createComponent<AdmiraltyIconSideBarItemElement, AdmiraltyIconSideBarItemEvents, Components.AdmiraltyIconSideBarItem>({
     tagName: 'admiralty-icon-side-bar-item',
     elementClass: AdmiraltyIconSideBarItemElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onToggled: 'toggled',
-        onIconSideBarItemClick: 'iconSideBarItemClick'
+      onToggled: 'toggled',
+      onIconSideBarItemClick: 'iconSideBarItemClick'
     } as AdmiraltyIconSideBarItemEvents,
-    defineCustomElement: defineAdmiraltyIconSideBarItem
+    defineCustomElement: defineAdmiraltyIconSideBarItem,
 });
 
-type AdmiraltyInputEvents = {
-    onAdmiraltyInput: EventName<AdmiraltyInputCustomEvent<InputChangeEventDetail>>,
-    onAdmiraltyFocus: EventName<AdmiraltyInputCustomEvent<FocusEvent>>,
-    onAdmiraltyBlur: EventName<AdmiraltyInputCustomEvent<FocusEvent>>
+export type AdmiraltyInputEvents = {
+  onAdmiraltyInput: EventName<AdmiraltyInputCustomEvent<InputChangeEventDetail>>,
+  onAdmiraltyFocus: EventName<AdmiraltyInputCustomEvent<FocusEvent>>,
+  onAdmiraltyBlur: EventName<AdmiraltyInputCustomEvent<FocusEvent>>
 };
 
-export const AdmiraltyInput: StencilReactComponent<AdmiraltyInputElement, AdmiraltyInputEvents> = /*@__PURE__*/ createComponent<AdmiraltyInputElement, AdmiraltyInputEvents>({
+export const AdmiraltyInput: StencilReactComponent<AdmiraltyInputElement, AdmiraltyInputEvents, Components.AdmiraltyInput> = /*@__PURE__*/ createComponent<AdmiraltyInputElement, AdmiraltyInputEvents, Components.AdmiraltyInput>({
     tagName: 'admiralty-input',
     elementClass: AdmiraltyInputElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onAdmiraltyInput: 'admiraltyInput',
-        onAdmiraltyFocus: 'admiraltyFocus',
-        onAdmiraltyBlur: 'admiraltyBlur'
+      onAdmiraltyInput: 'admiraltyInput',
+      onAdmiraltyFocus: 'admiraltyFocus',
+      onAdmiraltyBlur: 'admiraltyBlur'
     } as AdmiraltyInputEvents,
-    defineCustomElement: defineAdmiraltyInput
+    defineCustomElement: defineAdmiraltyInput,
 });
 
-type AdmiraltyInputInvalidEvents = NonNullable<unknown>;
+export type AdmiraltyInputInvalidEvents = NonNullable<unknown>;
 
-export const AdmiraltyInputInvalid: StencilReactComponent<AdmiraltyInputInvalidElement, AdmiraltyInputInvalidEvents> = /*@__PURE__*/ createComponent<AdmiraltyInputInvalidElement, AdmiraltyInputInvalidEvents>({
+export const AdmiraltyInputInvalid: StencilReactComponent<AdmiraltyInputInvalidElement, AdmiraltyInputInvalidEvents, Components.AdmiraltyInputInvalid> = /*@__PURE__*/ createComponent<AdmiraltyInputInvalidElement, AdmiraltyInputInvalidEvents, Components.AdmiraltyInputInvalid>({
     tagName: 'admiralty-input-invalid',
     elementClass: AdmiraltyInputInvalidElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyInputInvalidEvents,
-    defineCustomElement: defineAdmiraltyInputInvalid
+    defineCustomElement: defineAdmiraltyInputInvalid,
 });
 
-type AdmiraltyLabelEvents = NonNullable<unknown>;
+export type AdmiraltyLabelEvents = NonNullable<unknown>;
 
-export const AdmiraltyLabel: StencilReactComponent<AdmiraltyLabelElement, AdmiraltyLabelEvents> = /*@__PURE__*/ createComponent<AdmiraltyLabelElement, AdmiraltyLabelEvents>({
+export const AdmiraltyLabel: StencilReactComponent<AdmiraltyLabelElement, AdmiraltyLabelEvents, Components.AdmiraltyLabel> = /*@__PURE__*/ createComponent<AdmiraltyLabelElement, AdmiraltyLabelEvents, Components.AdmiraltyLabel>({
     tagName: 'admiralty-label',
     elementClass: AdmiraltyLabelElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyLabelEvents,
-    defineCustomElement: defineAdmiraltyLabel
+    defineCustomElement: defineAdmiraltyLabel,
 });
 
-type AdmiraltyLinkEvents = NonNullable<unknown>;
+export type AdmiraltyLinkEvents = NonNullable<unknown>;
 
-export const AdmiraltyLink: StencilReactComponent<AdmiraltyLinkElement, AdmiraltyLinkEvents> = /*@__PURE__*/ createComponent<AdmiraltyLinkElement, AdmiraltyLinkEvents>({
+export const AdmiraltyLink: StencilReactComponent<AdmiraltyLinkElement, AdmiraltyLinkEvents, Components.AdmiraltyLink> = /*@__PURE__*/ createComponent<AdmiraltyLinkElement, AdmiraltyLinkEvents, Components.AdmiraltyLink>({
     tagName: 'admiralty-link',
     elementClass: AdmiraltyLinkElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyLinkEvents,
-    defineCustomElement: defineAdmiraltyLink
+    defineCustomElement: defineAdmiraltyLink,
 });
 
-type AdmiraltyModalDialogEvents = NonNullable<unknown>;
+export type AdmiraltyModalDialogEvents = NonNullable<unknown>;
 
-export const AdmiraltyModalDialog: StencilReactComponent<AdmiraltyModalDialogElement, AdmiraltyModalDialogEvents> = /*@__PURE__*/ createComponent<AdmiraltyModalDialogElement, AdmiraltyModalDialogEvents>({
+export const AdmiraltyModalDialog: StencilReactComponent<AdmiraltyModalDialogElement, AdmiraltyModalDialogEvents, Components.AdmiraltyModalDialog> = /*@__PURE__*/ createComponent<AdmiraltyModalDialogElement, AdmiraltyModalDialogEvents, Components.AdmiraltyModalDialog>({
     tagName: 'admiralty-modal-dialog',
     elementClass: AdmiraltyModalDialogElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyModalDialogEvents,
-    defineCustomElement: defineAdmiraltyModalDialog
+    defineCustomElement: defineAdmiraltyModalDialog,
 });
 
-type AdmiraltyPaginatorEvents = { onPageChange: EventName<CustomEvent<number>> };
+export type AdmiraltyPaginatorEvents = {
+  onPageChange: EventName<AdmiraltyPaginatorCustomEvent<number>>
+};
 
-export const AdmiraltyPaginator: StencilReactComponent<AdmiraltyPaginatorElement, AdmiraltyPaginatorEvents> = /*@__PURE__*/ createComponent<AdmiraltyPaginatorElement, AdmiraltyPaginatorEvents>({
+export const AdmiraltyPaginator: StencilReactComponent<AdmiraltyPaginatorElement, AdmiraltyPaginatorEvents, Components.AdmiraltyPaginator> = /*@__PURE__*/ createComponent<AdmiraltyPaginatorElement, AdmiraltyPaginatorEvents, Components.AdmiraltyPaginator>({
     tagName: 'admiralty-paginator',
     elementClass: AdmiraltyPaginatorElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onPageChange: 'pageChange' } as AdmiraltyPaginatorEvents,
-    defineCustomElement: defineAdmiraltyPaginator
+    events: {
+      onPageChange: 'pageChange'
+    } as AdmiraltyPaginatorEvents,
+    defineCustomElement: defineAdmiraltyPaginator,
 });
 
-type AdmiraltyPhaseBannerEvents = NonNullable<unknown>;
+export type AdmiraltyPhaseBannerEvents = NonNullable<unknown>;
 
-export const AdmiraltyPhaseBanner: StencilReactComponent<AdmiraltyPhaseBannerElement, AdmiraltyPhaseBannerEvents> = /*@__PURE__*/ createComponent<AdmiraltyPhaseBannerElement, AdmiraltyPhaseBannerEvents>({
+export const AdmiraltyPhaseBanner: StencilReactComponent<AdmiraltyPhaseBannerElement, AdmiraltyPhaseBannerEvents, Components.AdmiraltyPhaseBanner> = /*@__PURE__*/ createComponent<AdmiraltyPhaseBannerElement, AdmiraltyPhaseBannerEvents, Components.AdmiraltyPhaseBanner>({
     tagName: 'admiralty-phase-banner',
     elementClass: AdmiraltyPhaseBannerElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyPhaseBannerEvents,
-    defineCustomElement: defineAdmiraltyPhaseBanner
+    defineCustomElement: defineAdmiraltyPhaseBanner,
 });
 
-type AdmiraltyPillEvents = NonNullable<unknown>;
+export type AdmiraltyPillEvents = NonNullable<unknown>;
 
-export const AdmiraltyPill: StencilReactComponent<AdmiraltyPillElement, AdmiraltyPillEvents> = /*@__PURE__*/ createComponent<AdmiraltyPillElement, AdmiraltyPillEvents>({
+export const AdmiraltyPill: StencilReactComponent<AdmiraltyPillElement, AdmiraltyPillEvents, Components.AdmiraltyPill> = /*@__PURE__*/ createComponent<AdmiraltyPillElement, AdmiraltyPillEvents, Components.AdmiraltyPill>({
     tagName: 'admiralty-pill',
     elementClass: AdmiraltyPillElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyPillEvents,
-    defineCustomElement: defineAdmiraltyPill
+    defineCustomElement: defineAdmiraltyPill,
 });
 
-type AdmiraltyProgressBarEvents = NonNullable<unknown>;
+export type AdmiraltyProgressBarEvents = NonNullable<unknown>;
 
-export const AdmiraltyProgressBar: StencilReactComponent<AdmiraltyProgressBarElement, AdmiraltyProgressBarEvents> = /*@__PURE__*/ createComponent<AdmiraltyProgressBarElement, AdmiraltyProgressBarEvents>({
+export const AdmiraltyProgressBar: StencilReactComponent<AdmiraltyProgressBarElement, AdmiraltyProgressBarEvents, Components.AdmiraltyProgressBar> = /*@__PURE__*/ createComponent<AdmiraltyProgressBarElement, AdmiraltyProgressBarEvents, Components.AdmiraltyProgressBar>({
     tagName: 'admiralty-progress-bar',
     elementClass: AdmiraltyProgressBarElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyProgressBarEvents,
-    defineCustomElement: defineAdmiraltyProgressBar
+    defineCustomElement: defineAdmiraltyProgressBar,
 });
 
-type AdmiraltyProgressTrackerEvents = { onStepClicked: EventName<AdmiraltyProgressTrackerCustomEvent<StepNavigationDetail>> };
+export type AdmiraltyProgressTrackerEvents = {
+  onStepClicked: EventName<AdmiraltyProgressTrackerCustomEvent<StepNavigationDetail>>
+};
 
-export const AdmiraltyProgressTracker: StencilReactComponent<AdmiraltyProgressTrackerElement, AdmiraltyProgressTrackerEvents> = /*@__PURE__*/ createComponent<AdmiraltyProgressTrackerElement, AdmiraltyProgressTrackerEvents>({
+export const AdmiraltyProgressTracker: StencilReactComponent<AdmiraltyProgressTrackerElement, AdmiraltyProgressTrackerEvents, Components.AdmiraltyProgressTracker> = /*@__PURE__*/ createComponent<AdmiraltyProgressTrackerElement, AdmiraltyProgressTrackerEvents, Components.AdmiraltyProgressTracker>({
     tagName: 'admiralty-progress-tracker',
     elementClass: AdmiraltyProgressTrackerElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onStepClicked: 'stepClicked' } as AdmiraltyProgressTrackerEvents,
-    defineCustomElement: defineAdmiraltyProgressTracker
+    events: {
+      onStepClicked: 'stepClicked'
+    } as AdmiraltyProgressTrackerEvents,
+    defineCustomElement: defineAdmiraltyProgressTracker,
 });
 
-type AdmiraltyProgressTrackerStepEvents = NonNullable<unknown>;
+export type AdmiraltyProgressTrackerStepEvents = NonNullable<unknown>;
 
-export const AdmiraltyProgressTrackerStep: StencilReactComponent<AdmiraltyProgressTrackerStepElement, AdmiraltyProgressTrackerStepEvents> = /*@__PURE__*/ createComponent<AdmiraltyProgressTrackerStepElement, AdmiraltyProgressTrackerStepEvents>({
+export const AdmiraltyProgressTrackerStep: StencilReactComponent<AdmiraltyProgressTrackerStepElement, AdmiraltyProgressTrackerStepEvents, Components.AdmiraltyProgressTrackerStep, 'stepId' | 'stepTitle'> = /*@__PURE__*/ createComponent<AdmiraltyProgressTrackerStepElement, AdmiraltyProgressTrackerStepEvents, Components.AdmiraltyProgressTrackerStep, 'stepId' | 'stepTitle'>({
     tagName: 'admiralty-progress-tracker-step',
     elementClass: AdmiraltyProgressTrackerStepElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyProgressTrackerStepEvents,
-    defineCustomElement: defineAdmiraltyProgressTrackerStep
+    defineCustomElement: defineAdmiraltyProgressTrackerStep,
 });
 
-type AdmiraltyRadioEvents = {
-    onAdmiraltyFocus: EventName<CustomEvent<void>>,
-    onAdmiraltyBlur: EventName<CustomEvent<void>>,
-    onAdmiraltyChange: EventName<CustomEvent<void>>
+export type AdmiraltyRadioEvents = {
+  onAdmiraltyFocus: EventName<AdmiraltyRadioCustomEvent<void>>,
+  onAdmiraltyBlur: EventName<AdmiraltyRadioCustomEvent<void>>,
+  onAdmiraltyChange: EventName<AdmiraltyRadioCustomEvent<void>>
 };
 
-export const AdmiraltyRadio: StencilReactComponent<AdmiraltyRadioElement, AdmiraltyRadioEvents> = /*@__PURE__*/ createComponent<AdmiraltyRadioElement, AdmiraltyRadioEvents>({
+export const AdmiraltyRadio: StencilReactComponent<AdmiraltyRadioElement, AdmiraltyRadioEvents, Components.AdmiraltyRadio> = /*@__PURE__*/ createComponent<AdmiraltyRadioElement, AdmiraltyRadioEvents, Components.AdmiraltyRadio>({
     tagName: 'admiralty-radio',
     elementClass: AdmiraltyRadioElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onAdmiraltyFocus: 'admiraltyFocus',
-        onAdmiraltyBlur: 'admiraltyBlur',
-        onAdmiraltyChange: 'admiraltyChange'
+      onAdmiraltyFocus: 'admiraltyFocus',
+      onAdmiraltyBlur: 'admiraltyBlur',
+      onAdmiraltyChange: 'admiraltyChange'
     } as AdmiraltyRadioEvents,
-    defineCustomElement: defineAdmiraltyRadio
+    defineCustomElement: defineAdmiraltyRadio,
 });
 
-type AdmiraltyRadioGroupEvents = { onAdmiraltyChange: EventName<AdmiraltyRadioGroupCustomEvent<RadioGroupChangeEventDetail>> };
+export type AdmiraltyRadioGroupEvents = {
+  onAdmiraltyChange: EventName<AdmiraltyRadioGroupCustomEvent<RadioGroupChangeEventDetail>>
+};
 
-export const AdmiraltyRadioGroup: StencilReactComponent<AdmiraltyRadioGroupElement, AdmiraltyRadioGroupEvents> = /*@__PURE__*/ createComponent<AdmiraltyRadioGroupElement, AdmiraltyRadioGroupEvents>({
+export const AdmiraltyRadioGroup: StencilReactComponent<AdmiraltyRadioGroupElement, AdmiraltyRadioGroupEvents, Components.AdmiraltyRadioGroup> = /*@__PURE__*/ createComponent<AdmiraltyRadioGroupElement, AdmiraltyRadioGroupEvents, Components.AdmiraltyRadioGroup>({
     tagName: 'admiralty-radio-group',
     elementClass: AdmiraltyRadioGroupElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onAdmiraltyChange: 'admiraltyChange' } as AdmiraltyRadioGroupEvents,
-    defineCustomElement: defineAdmiraltyRadioGroup
+    events: {
+      onAdmiraltyChange: 'admiraltyChange'
+    } as AdmiraltyRadioGroupEvents,
+    defineCustomElement: defineAdmiraltyRadioGroup,
 });
 
-type AdmiraltyReadMoreEvents = { onAdmiraltyToggled: EventName<CustomEvent<boolean>> };
+export type AdmiraltyReadMoreEvents = {
+  onAdmiraltyToggled: EventName<AdmiraltyReadMoreCustomEvent<boolean>>
+};
 
-export const AdmiraltyReadMore: StencilReactComponent<AdmiraltyReadMoreElement, AdmiraltyReadMoreEvents> = /*@__PURE__*/ createComponent<AdmiraltyReadMoreElement, AdmiraltyReadMoreEvents>({
+export const AdmiraltyReadMore: StencilReactComponent<AdmiraltyReadMoreElement, AdmiraltyReadMoreEvents, Components.AdmiraltyReadMore> = /*@__PURE__*/ createComponent<AdmiraltyReadMoreElement, AdmiraltyReadMoreEvents, Components.AdmiraltyReadMore>({
     tagName: 'admiralty-read-more',
     elementClass: AdmiraltyReadMoreElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onAdmiraltyToggled: 'admiraltyToggled' } as AdmiraltyReadMoreEvents,
-    defineCustomElement: defineAdmiraltyReadMore
+    events: {
+      onAdmiraltyToggled: 'admiraltyToggled'
+    } as AdmiraltyReadMoreEvents,
+    defineCustomElement: defineAdmiraltyReadMore,
 });
 
-type AdmiraltySelectEvents = {
-    onAdmiraltyChange: EventName<AdmiraltySelectCustomEvent<SelectChangeEventDetail>>,
-    onAdmiraltyBlur: EventName<CustomEvent<void>>
+export type AdmiraltySelectEvents = {
+  onAdmiraltyChange: EventName<AdmiraltySelectCustomEvent<SelectChangeEventDetail>>,
+  onAdmiraltyBlur: EventName<AdmiraltySelectCustomEvent<void>>
 };
 
-export const AdmiraltySelect: StencilReactComponent<AdmiraltySelectElement, AdmiraltySelectEvents> = /*@__PURE__*/ createComponent<AdmiraltySelectElement, AdmiraltySelectEvents>({
+export const AdmiraltySelect: StencilReactComponent<AdmiraltySelectElement, AdmiraltySelectEvents, Components.AdmiraltySelect> = /*@__PURE__*/ createComponent<AdmiraltySelectElement, AdmiraltySelectEvents, Components.AdmiraltySelect>({
     tagName: 'admiralty-select',
     elementClass: AdmiraltySelectElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onAdmiraltyChange: 'admiraltyChange',
-        onAdmiraltyBlur: 'admiraltyBlur'
+      onAdmiraltyChange: 'admiraltyChange',
+      onAdmiraltyBlur: 'admiraltyBlur'
     } as AdmiraltySelectEvents,
-    defineCustomElement: defineAdmiraltySelect
+    defineCustomElement: defineAdmiraltySelect,
 });
 
-type AdmiraltySideNavEvents = NonNullable<unknown>;
+export type AdmiraltySideNavEvents = NonNullable<unknown>;
 
-export const AdmiraltySideNav: StencilReactComponent<AdmiraltySideNavElement, AdmiraltySideNavEvents> = /*@__PURE__*/ createComponent<AdmiraltySideNavElement, AdmiraltySideNavEvents>({
+export const AdmiraltySideNav: StencilReactComponent<AdmiraltySideNavElement, AdmiraltySideNavEvents, Components.AdmiraltySideNav> = /*@__PURE__*/ createComponent<AdmiraltySideNavElement, AdmiraltySideNavEvents, Components.AdmiraltySideNav>({
     tagName: 'admiralty-side-nav',
     elementClass: AdmiraltySideNavElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltySideNavEvents,
-    defineCustomElement: defineAdmiraltySideNav
+    defineCustomElement: defineAdmiraltySideNav,
 });
 
-type AdmiraltySideNavItemEvents = { onSideNavItemSelected: EventName<CustomEvent<string>> };
+export type AdmiraltySideNavItemEvents = {
+  onSideNavItemSelected: EventName<AdmiraltySideNavItemCustomEvent<string>>
+};
 
-export const AdmiraltySideNavItem: StencilReactComponent<AdmiraltySideNavItemElement, AdmiraltySideNavItemEvents> = /*@__PURE__*/ createComponent<AdmiraltySideNavItemElement, AdmiraltySideNavItemEvents>({
+export const AdmiraltySideNavItem: StencilReactComponent<AdmiraltySideNavItemElement, AdmiraltySideNavItemEvents, Components.AdmiraltySideNavItem> = /*@__PURE__*/ createComponent<AdmiraltySideNavItemElement, AdmiraltySideNavItemEvents, Components.AdmiraltySideNavItem>({
     tagName: 'admiralty-side-nav-item',
     elementClass: AdmiraltySideNavItemElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onSideNavItemSelected: 'sideNavItemSelected' } as AdmiraltySideNavItemEvents,
-    defineCustomElement: defineAdmiraltySideNavItem
+    events: {
+      onSideNavItemSelected: 'sideNavItemSelected'
+    } as AdmiraltySideNavItemEvents,
+    defineCustomElement: defineAdmiraltySideNavItem,
 });
 
-type AdmiraltySkeletonEvents = NonNullable<unknown>;
+export type AdmiraltySkeletonEvents = NonNullable<unknown>;
 
-export const AdmiraltySkeleton: StencilReactComponent<AdmiraltySkeletonElement, AdmiraltySkeletonEvents> = /*@__PURE__*/ createComponent<AdmiraltySkeletonElement, AdmiraltySkeletonEvents>({
+export const AdmiraltySkeleton: StencilReactComponent<AdmiraltySkeletonElement, AdmiraltySkeletonEvents, Components.AdmiraltySkeleton> = /*@__PURE__*/ createComponent<AdmiraltySkeletonElement, AdmiraltySkeletonEvents, Components.AdmiraltySkeleton>({
     tagName: 'admiralty-skeleton',
     elementClass: AdmiraltySkeletonElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltySkeletonEvents,
-    defineCustomElement: defineAdmiraltySkeleton
+    defineCustomElement: defineAdmiraltySkeleton,
 });
 
-type AdmiraltySkipLinkEvents = NonNullable<unknown>;
+export type AdmiraltySkipLinkEvents = NonNullable<unknown>;
 
-export const AdmiraltySkipLink: StencilReactComponent<AdmiraltySkipLinkElement, AdmiraltySkipLinkEvents> = /*@__PURE__*/ createComponent<AdmiraltySkipLinkElement, AdmiraltySkipLinkEvents>({
+export const AdmiraltySkipLink: StencilReactComponent<AdmiraltySkipLinkElement, AdmiraltySkipLinkEvents, Components.AdmiraltySkipLink> = /*@__PURE__*/ createComponent<AdmiraltySkipLinkElement, AdmiraltySkipLinkEvents, Components.AdmiraltySkipLink>({
     tagName: 'admiralty-skip-link',
     elementClass: AdmiraltySkipLinkElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltySkipLinkEvents,
-    defineCustomElement: defineAdmiraltySkipLink
+    defineCustomElement: defineAdmiraltySkipLink,
 });
 
-type AdmiraltyTabEvents = NonNullable<unknown>;
+export type AdmiraltyTabEvents = NonNullable<unknown>;
 
-export const AdmiraltyTab: StencilReactComponent<AdmiraltyTabElement, AdmiraltyTabEvents> = /*@__PURE__*/ createComponent<AdmiraltyTabElement, AdmiraltyTabEvents>({
+export const AdmiraltyTab: StencilReactComponent<AdmiraltyTabElement, AdmiraltyTabEvents, Components.AdmiraltyTab> = /*@__PURE__*/ createComponent<AdmiraltyTabElement, AdmiraltyTabEvents, Components.AdmiraltyTab>({
     tagName: 'admiralty-tab',
     elementClass: AdmiraltyTabElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyTabEvents,
-    defineCustomElement: defineAdmiraltyTab
+    defineCustomElement: defineAdmiraltyTab,
 });
 
-type AdmiraltyTabGroupEvents = { onAdmiraltyTabSelected: EventName<CustomEvent<number>> };
+export type AdmiraltyTabGroupEvents = {
+  onAdmiraltyTabSelected: EventName<AdmiraltyTabGroupCustomEvent<number>>
+};
 
-export const AdmiraltyTabGroup: StencilReactComponent<AdmiraltyTabGroupElement, AdmiraltyTabGroupEvents> = /*@__PURE__*/ createComponent<AdmiraltyTabGroupElement, AdmiraltyTabGroupEvents>({
+export const AdmiraltyTabGroup: StencilReactComponent<AdmiraltyTabGroupElement, AdmiraltyTabGroupEvents, Components.AdmiraltyTabGroup> = /*@__PURE__*/ createComponent<AdmiraltyTabGroupElement, AdmiraltyTabGroupEvents, Components.AdmiraltyTabGroup>({
     tagName: 'admiralty-tab-group',
     elementClass: AdmiraltyTabGroupElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onAdmiraltyTabSelected: 'admiraltyTabSelected' } as AdmiraltyTabGroupEvents,
-    defineCustomElement: defineAdmiraltyTabGroup
+    events: {
+      onAdmiraltyTabSelected: 'admiraltyTabSelected'
+    } as AdmiraltyTabGroupEvents,
+    defineCustomElement: defineAdmiraltyTabGroup,
 });
 
-type AdmiraltyTableEvents = NonNullable<unknown>;
+export type AdmiraltyTableEvents = NonNullable<unknown>;
 
-export const AdmiraltyTable: StencilReactComponent<AdmiraltyTableElement, AdmiraltyTableEvents> = /*@__PURE__*/ createComponent<AdmiraltyTableElement, AdmiraltyTableEvents>({
+export const AdmiraltyTable: StencilReactComponent<AdmiraltyTableElement, AdmiraltyTableEvents, Components.AdmiraltyTable> = /*@__PURE__*/ createComponent<AdmiraltyTableElement, AdmiraltyTableEvents, Components.AdmiraltyTable>({
     tagName: 'admiralty-table',
     elementClass: AdmiraltyTableElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyTableEvents,
-    defineCustomElement: defineAdmiraltyTable
+    defineCustomElement: defineAdmiraltyTable,
 });
 
-type AdmiraltyTableBodyEvents = NonNullable<unknown>;
+export type AdmiraltyTableBodyEvents = NonNullable<unknown>;
 
-export const AdmiraltyTableBody: StencilReactComponent<AdmiraltyTableBodyElement, AdmiraltyTableBodyEvents> = /*@__PURE__*/ createComponent<AdmiraltyTableBodyElement, AdmiraltyTableBodyEvents>({
+export const AdmiraltyTableBody: StencilReactComponent<AdmiraltyTableBodyElement, AdmiraltyTableBodyEvents, Components.AdmiraltyTableBody> = /*@__PURE__*/ createComponent<AdmiraltyTableBodyElement, AdmiraltyTableBodyEvents, Components.AdmiraltyTableBody>({
     tagName: 'admiralty-table-body',
     elementClass: AdmiraltyTableBodyElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyTableBodyEvents,
-    defineCustomElement: defineAdmiraltyTableBody
+    defineCustomElement: defineAdmiraltyTableBody,
 });
 
-type AdmiraltyTableCellEvents = NonNullable<unknown>;
+export type AdmiraltyTableCellEvents = NonNullable<unknown>;
 
-export const AdmiraltyTableCell: StencilReactComponent<AdmiraltyTableCellElement, AdmiraltyTableCellEvents> = /*@__PURE__*/ createComponent<AdmiraltyTableCellElement, AdmiraltyTableCellEvents>({
+export const AdmiraltyTableCell: StencilReactComponent<AdmiraltyTableCellElement, AdmiraltyTableCellEvents, Components.AdmiraltyTableCell> = /*@__PURE__*/ createComponent<AdmiraltyTableCellElement, AdmiraltyTableCellEvents, Components.AdmiraltyTableCell>({
     tagName: 'admiralty-table-cell',
     elementClass: AdmiraltyTableCellElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyTableCellEvents,
-    defineCustomElement: defineAdmiraltyTableCell
+    defineCustomElement: defineAdmiraltyTableCell,
 });
 
-type AdmiraltyTableHeaderEvents = NonNullable<unknown>;
+export type AdmiraltyTableHeaderEvents = NonNullable<unknown>;
 
-export const AdmiraltyTableHeader: StencilReactComponent<AdmiraltyTableHeaderElement, AdmiraltyTableHeaderEvents> = /*@__PURE__*/ createComponent<AdmiraltyTableHeaderElement, AdmiraltyTableHeaderEvents>({
+export const AdmiraltyTableHeader: StencilReactComponent<AdmiraltyTableHeaderElement, AdmiraltyTableHeaderEvents, Components.AdmiraltyTableHeader> = /*@__PURE__*/ createComponent<AdmiraltyTableHeaderElement, AdmiraltyTableHeaderEvents, Components.AdmiraltyTableHeader>({
     tagName: 'admiralty-table-header',
     elementClass: AdmiraltyTableHeaderElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyTableHeaderEvents,
-    defineCustomElement: defineAdmiraltyTableHeader
+    defineCustomElement: defineAdmiraltyTableHeader,
 });
 
-type AdmiraltyTableHeaderCellEvents = { onAdmiraltySortChange: EventName<CustomEvent<{ direction: 'none' | 'ascending' | 'descending' }>> };
+export type AdmiraltyTableHeaderCellEvents = {
+  onAdmiraltySortChange: EventName<AdmiraltyTableHeaderCellCustomEvent<{ direction: 'none' | 'ascending' | 'descending' }>>
+};
 
-export const AdmiraltyTableHeaderCell: StencilReactComponent<AdmiraltyTableHeaderCellElement, AdmiraltyTableHeaderCellEvents> = /*@__PURE__*/ createComponent<AdmiraltyTableHeaderCellElement, AdmiraltyTableHeaderCellEvents>({
+export const AdmiraltyTableHeaderCell: StencilReactComponent<AdmiraltyTableHeaderCellElement, AdmiraltyTableHeaderCellEvents, Components.AdmiraltyTableHeaderCell> = /*@__PURE__*/ createComponent<AdmiraltyTableHeaderCellElement, AdmiraltyTableHeaderCellEvents, Components.AdmiraltyTableHeaderCell>({
     tagName: 'admiralty-table-header-cell',
     elementClass: AdmiraltyTableHeaderCellElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onAdmiraltySortChange: 'admiraltySortChange' } as AdmiraltyTableHeaderCellEvents,
-    defineCustomElement: defineAdmiraltyTableHeaderCell
+    events: {
+      onAdmiraltySortChange: 'admiraltySortChange'
+    } as AdmiraltyTableHeaderCellEvents,
+    defineCustomElement: defineAdmiraltyTableHeaderCell,
 });
 
-type AdmiraltyTableRowEvents = NonNullable<unknown>;
+export type AdmiraltyTableRowEvents = NonNullable<unknown>;
 
-export const AdmiraltyTableRow: StencilReactComponent<AdmiraltyTableRowElement, AdmiraltyTableRowEvents> = /*@__PURE__*/ createComponent<AdmiraltyTableRowElement, AdmiraltyTableRowEvents>({
+export const AdmiraltyTableRow: StencilReactComponent<AdmiraltyTableRowElement, AdmiraltyTableRowEvents, Components.AdmiraltyTableRow> = /*@__PURE__*/ createComponent<AdmiraltyTableRowElement, AdmiraltyTableRowEvents, Components.AdmiraltyTableRow>({
     tagName: 'admiralty-table-row',
     elementClass: AdmiraltyTableRowElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyTableRowEvents,
-    defineCustomElement: defineAdmiraltyTableRow
+    defineCustomElement: defineAdmiraltyTableRow,
 });
 
-type AdmiraltyTextSideBarEvents = NonNullable<unknown>;
+export type AdmiraltyTextSideBarEvents = NonNullable<unknown>;
 
-export const AdmiraltyTextSideBar: StencilReactComponent<AdmiraltyTextSideBarElement, AdmiraltyTextSideBarEvents> = /*@__PURE__*/ createComponent<AdmiraltyTextSideBarElement, AdmiraltyTextSideBarEvents>({
+export const AdmiraltyTextSideBar: StencilReactComponent<AdmiraltyTextSideBarElement, AdmiraltyTextSideBarEvents, Components.AdmiraltyTextSideBar> = /*@__PURE__*/ createComponent<AdmiraltyTextSideBarElement, AdmiraltyTextSideBarEvents, Components.AdmiraltyTextSideBar>({
     tagName: 'admiralty-text-side-bar',
     elementClass: AdmiraltyTextSideBarElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyTextSideBarEvents,
-    defineCustomElement: defineAdmiraltyTextSideBar
+    defineCustomElement: defineAdmiraltyTextSideBar,
 });
 
-type AdmiraltyTextSideBarItemEvents = {
-    onToggled: EventName<CustomEvent<boolean>>,
-    onTextSideBarItemClick: EventName<CustomEvent<string>>
+export type AdmiraltyTextSideBarItemEvents = {
+  onToggled: EventName<AdmiraltyTextSideBarItemCustomEvent<boolean>>,
+  onTextSideBarItemClick: EventName<AdmiraltyTextSideBarItemCustomEvent<string>>
 };
 
-export const AdmiraltyTextSideBarItem: StencilReactComponent<AdmiraltyTextSideBarItemElement, AdmiraltyTextSideBarItemEvents> = /*@__PURE__*/ createComponent<AdmiraltyTextSideBarItemElement, AdmiraltyTextSideBarItemEvents>({
+export const AdmiraltyTextSideBarItem: StencilReactComponent<AdmiraltyTextSideBarItemElement, AdmiraltyTextSideBarItemEvents, Components.AdmiraltyTextSideBarItem> = /*@__PURE__*/ createComponent<AdmiraltyTextSideBarItemElement, AdmiraltyTextSideBarItemEvents, Components.AdmiraltyTextSideBarItem>({
     tagName: 'admiralty-text-side-bar-item',
     elementClass: AdmiraltyTextSideBarItemElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onToggled: 'toggled',
-        onTextSideBarItemClick: 'textSideBarItemClick'
+      onToggled: 'toggled',
+      onTextSideBarItemClick: 'textSideBarItemClick'
     } as AdmiraltyTextSideBarItemEvents,
-    defineCustomElement: defineAdmiraltyTextSideBarItem
+    defineCustomElement: defineAdmiraltyTextSideBarItem,
 });
 
-type AdmiraltyTextareaEvents = {
-    onTextareaBlur: EventName<CustomEvent<any>>,
-    onAdmiraltyInput: EventName<AdmiraltyTextareaCustomEvent<TextAreaChangeEventDetail>>
+export type AdmiraltyTextareaEvents = {
+  onTextareaBlur: EventName<AdmiraltyTextareaCustomEvent<any>>,
+  onAdmiraltyInput: EventName<AdmiraltyTextareaCustomEvent<TextAreaChangeEventDetail>>
 };
 
-export const AdmiraltyTextarea: StencilReactComponent<AdmiraltyTextareaElement, AdmiraltyTextareaEvents> = /*@__PURE__*/ createComponent<AdmiraltyTextareaElement, AdmiraltyTextareaEvents>({
+export const AdmiraltyTextarea: StencilReactComponent<AdmiraltyTextareaElement, AdmiraltyTextareaEvents, Components.AdmiraltyTextarea> = /*@__PURE__*/ createComponent<AdmiraltyTextareaElement, AdmiraltyTextareaEvents, Components.AdmiraltyTextarea>({
     tagName: 'admiralty-textarea',
     elementClass: AdmiraltyTextareaElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onTextareaBlur: 'textareaBlur',
-        onAdmiraltyInput: 'admiraltyInput'
+      onTextareaBlur: 'textareaBlur',
+      onAdmiraltyInput: 'admiraltyInput'
     } as AdmiraltyTextareaEvents,
-    defineCustomElement: defineAdmiraltyTextarea
+    defineCustomElement: defineAdmiraltyTextarea,
 });
 
-type AdmiraltyThemeToggleEvents = { onAdmiraltyThemeChange: EventName<AdmiraltyThemeToggleCustomEvent<ThemeToggleChangeEventDetail>> };
+export type AdmiraltyThemeToggleEvents = {
+  onAdmiraltyThemeChange: EventName<AdmiraltyThemeToggleCustomEvent<ThemeToggleChangeEventDetail>>
+};
 
-export const AdmiraltyThemeToggle: StencilReactComponent<AdmiraltyThemeToggleElement, AdmiraltyThemeToggleEvents> = /*@__PURE__*/ createComponent<AdmiraltyThemeToggleElement, AdmiraltyThemeToggleEvents>({
+export const AdmiraltyThemeToggle: StencilReactComponent<AdmiraltyThemeToggleElement, AdmiraltyThemeToggleEvents, Components.AdmiraltyThemeToggle> = /*@__PURE__*/ createComponent<AdmiraltyThemeToggleElement, AdmiraltyThemeToggleEvents, Components.AdmiraltyThemeToggle>({
     tagName: 'admiralty-theme-toggle',
     elementClass: AdmiraltyThemeToggleElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onAdmiraltyThemeChange: 'admiraltyThemeChange' } as AdmiraltyThemeToggleEvents,
-    defineCustomElement: defineAdmiraltyThemeToggle
+    events: {
+      onAdmiraltyThemeChange: 'admiraltyThemeChange'
+    } as AdmiraltyThemeToggleEvents,
+    defineCustomElement: defineAdmiraltyThemeToggle,
 });
 
-type AdmiraltyTooltipEvents = NonNullable<unknown>;
+export type AdmiraltyTooltipEvents = NonNullable<unknown>;
 
-export const AdmiraltyTooltip: StencilReactComponent<AdmiraltyTooltipElement, AdmiraltyTooltipEvents> = /*@__PURE__*/ createComponent<AdmiraltyTooltipElement, AdmiraltyTooltipEvents>({
+export const AdmiraltyTooltip: StencilReactComponent<AdmiraltyTooltipElement, AdmiraltyTooltipEvents, Components.AdmiraltyTooltip, 'for'> = /*@__PURE__*/ createComponent<AdmiraltyTooltipElement, AdmiraltyTooltipEvents, Components.AdmiraltyTooltip, 'for'>({
     tagName: 'admiralty-tooltip',
     elementClass: AdmiraltyTooltipElement,
-    // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as AdmiraltyTooltipEvents,
-    defineCustomElement: defineAdmiraltyTooltip
+    defineCustomElement: defineAdmiraltyTooltip,
 });

@@ -19,6 +19,13 @@
 | `admiraltyToggled` | The event that is dispatched when the expanded status is toggled. | `CustomEvent<boolean>` |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ## CSS Custom Properties
 
 | Name                                                  | Description                                     |

@@ -14,6 +14,13 @@
 | `tabLabelId`   | `tab-label-id`   | Tab label Id.  To be set internally by parent tab group component.   | `string` | `""`    |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ## CSS Custom Properties
 
 | Name                                  | Description                     |

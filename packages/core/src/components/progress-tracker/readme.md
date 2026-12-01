@@ -60,6 +60,13 @@ Use child `admiralty-progress-tracker-step` components to define your steps:
 | `stepClicked` | Emitted when user clicks on a step | `CustomEvent<StepNavigationDetail>` |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ## CSS Custom Properties
 
 | Name                                                      | Description                                         |

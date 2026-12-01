@@ -390,7 +390,7 @@ export namespace Components {
         "text": string;
         /**
           * The type of footer to render. Valid values are `standard`, `compact`. Default value is `standard`.
-          * @default FooterType.Standard
+          * @default 'standard'
          */
         "variant": FooterTypes;
     }
@@ -1040,7 +1040,7 @@ export namespace Components {
         "suppressRedirect"?: boolean;
         /**
           * The type of text side bar item to render. Valid values are `primary` and `secondary`. Default value is `primary`.
-          * @default TextSideBarItemVariant.Expandable
+          * @default 'expandable'
          */
         "variant": TextSideBarItemVariant;
     }
@@ -1956,7 +1956,7 @@ declare global {
     }
 }
 declare namespace LocalJSX {
-    type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}` | `prop:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K | `prop:${K}`]?: never } | { [P in `prop:${K}`]: PropT } & { [P in K | `attr:${K}`]?: never };
+    type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
 
     interface AdmiraltyAutocomplete {
         /**
@@ -2351,7 +2351,7 @@ declare namespace LocalJSX {
         "text"?: string;
         /**
           * The type of footer to render. Valid values are `standard`, `compact`. Default value is `standard`.
-          * @default FooterType.Standard
+          * @default 'standard'
          */
         "variant"?: FooterTypes;
     }
@@ -3101,7 +3101,7 @@ declare namespace LocalJSX {
         "suppressRedirect"?: boolean;
         /**
           * The type of text side bar item to render. Valid values are `primary` and `secondary`. Default value is `primary`.
-          * @default TextSideBarItemVariant.Expandable
+          * @default 'expandable'
          */
         "variant"?: TextSideBarItemVariant;
     }

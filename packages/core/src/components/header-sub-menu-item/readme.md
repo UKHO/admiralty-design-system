@@ -21,6 +21,13 @@
 | `subMenuItemClick` | The event that is fired when a user clicks on the menu item. Event contains the menu item text. | `CustomEvent<string>` |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ## CSS Custom Properties
 
 | Name                                                     | Description                                                  |
