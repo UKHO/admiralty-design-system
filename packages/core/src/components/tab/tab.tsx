@@ -1,4 +1,4 @@
-import { Component, Prop, h } from '@stencil/core';
+import { Component, Host, Prop, h } from '@stencil/core';
 
 @Component({
   tag: 'admiralty-tab',
@@ -22,14 +22,14 @@ export class TabComponent {
 
   render() {
     return (
-      <div class="tab-content"
+      <Host class="tab-content"
         id={this.tabContentId}
         role="tabpanel"
         tabindex="-1"
         aria-labelledby={this.tabLabelId}
       >
         <slot></slot>
-      </div>
+      </Host>
     );
   }
 }

@@ -137,12 +137,9 @@ export class TabGroupComponent {
   componentDidLoad() {
     this._tabHeaders = Array.from(this.el.querySelectorAll('[role="tab"]'));
 
-    const tabItems = this.el.querySelectorAll('admiralty-tab .tab-content');
+    const tabItems = this.el.querySelectorAll('admiralty-tab.tab-content');
 
     if (tabItems.length > 0) {
-      const tabContent = this.el.querySelector('hr');
-      tabContent.after(...Array.from(tabItems));
-
       this.setSelectedTabContent();
       forceUpdate(this);
     }

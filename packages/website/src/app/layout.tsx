@@ -12,7 +12,7 @@ import {
   AdmiraltySkipLink,
 } from "@ukho/admiralty-react";
 import { useRouter } from "next/navigation";
-import { TextSideBarItemVariant } from "@ukho/admiralty-core";
+import type { TextSideBarItemVariant } from "@ukho/admiralty-core";
 import styles from "./styles.module.css";
 import { ThemeInitializer } from "./theme-initializer";
 import { PageTitleManager, updateDocumentTitle } from "./page-title-manager";
@@ -168,7 +168,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               updateDocumentTitle("/");
               router.push("/");
             }}
-            logoImgUrl="/svg/Admiralty stacked logo.svg">
+            logo-img-url="/svg/Admiralty stacked logo.svg">
             <AdmiraltyThemeToggle slot="profile" className="header-theme-toggle"></AdmiraltyThemeToggle>
           </AdmiraltyHeader>
           <div className={styles.splitContentWrapper}>
@@ -180,18 +180,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     suppress-redirect="true"
                     variant={variant as TextSideBarItemVariant}
                     slot={slot}
-                    itemText={name}>
-                    {children.map(({ name, variant, path }) => (
+                    item-text={name}>
+                    {children.map(({ name, path }) => (
                       <AdmiraltyTextSideBarItem
                         key={name}
+                        item-text={name}
+                        suppress-redirect="true"
+                        variant="text"
+                        href={path}
                         onTextSideBarItemClick={() => {
                           updateDocumentTitle(path);
                           router.push(path);
-                        }}
-                        suppress-redirect="true"
-                        variant={variant as TextSideBarItemVariant}
-                        href={path}
-                        itemText={name}></AdmiraltyTextSideBarItem>
+                        }}></AdmiraltyTextSideBarItem>
                     ))}
                   </AdmiraltyTextSideBarItem>
                 ))}
@@ -201,7 +201,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </main>
             </div>
             <div>
-              <AdmiraltyFooter className={styles.pageFooter} imageSrc="/svg/UKHO linear logo.svg">
+              <AdmiraltyFooter className={styles.pageFooter} image-src="/svg/UKHO linear logo.svg">
                 <AdmiraltyLink href="https://www.admiralty.co.uk/privacy-policy" new-tab="true">
                   Privacy Policy
                 </AdmiraltyLink>

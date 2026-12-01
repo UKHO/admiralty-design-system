@@ -1,5 +1,6 @@
 # admiralty-tab
 
+The tab element is the tab panel; its content remains inside the element.
 
 
 <!-- Auto Generated Below -->
