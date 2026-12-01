@@ -30,6 +30,10 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           onlyChanged: true
+          externals: |
+            packages/core/src/components/**
+            packages/core/src/styles/**
+            packages/core/src/themes/**
           workingDir: ./packages/core
           exitOnceUploaded: true
 
