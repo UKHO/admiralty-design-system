@@ -10,7 +10,7 @@
       },
       "problemMatcher": [],
       "label": "Build all",
-      "detail": "yarn build:all"
+      "detail": "pnpm build:all"
     },
     {
       "type": "npm",

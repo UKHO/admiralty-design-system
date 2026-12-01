@@ -5,11 +5,12 @@
   "prettier.enable": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.formatOnSave": true,
-  "jest.jestCommandLine": "cd packages/core && yarn test:spec",
-  "jest.autoRun": {
-    "watch": true,
-    "onStartup": ["all-tests"]
+  "jest.jestCommandLine": "cd packages/core && pnpm test:spec",
+  "jest.runMode": {
+    "type": "on-save",
+    "coverage": true,
+    "runAllTestsOnStartup": true,
+    "testFileOnly": false
   },
-  "jest.showCoverageOnLoad": true,
   "typescript.tsdk": "node_modules/typescript/lib"
 }
