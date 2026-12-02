@@ -1,3 +1,15 @@
+# v5.10.0 (Wed Dec 02 2026)
+
+#### 🚀 Enhancement
+
+- Upgrade Packages [#545](https://github.com/UKHO/admiralty-design-system/pull/545) ([@UKHOGreg](https://github.com/UKHOGreg))
+
+#### Authors: 1
+
+- Greg Williams ([@UKHOGreg](https://github.com/UKHOGreg))
+
+---
+
 # v5.9.1 (Fri Nov 06 2026)
 
 #### 🐛 Bug Fix

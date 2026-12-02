@@ -1,3 +1,22 @@
+# v5.10.0 (Wed Dec 02 2026)
+
+#### 🚀 Enhancement
+
+- `@ukho/admiralty-angular`, `@ukho/admiralty-core`, `@ukho-internal/admiralty-docs`, `@ukho/admiralty-react`, `test-app`, `website`
+  - Upgrade Packages [#545](https://github.com/UKHO/admiralty-design-system/pull/545) ([@UKHOGreg](https://github.com/UKHOGreg))
+
+#### 🐛 Bug Fix
+
+- `@ukho/admiralty-core`
+  - updating github workflows to the latest versions [#543](https://github.com/UKHO/admiralty-design-system/pull/543) ([@ecstaticrainbow](https://github.com/ecstaticrainbow) [@UKHOGreg](https://github.com/UKHOGreg))
+
+#### Authors: 2
+
+- Greg Williams ([@UKHOGreg](https://github.com/UKHOGreg))
+- Tom Barham ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+
+---
+
 # v5.9.1 (Fri Nov 06 2026)
 
 #### 🐛 Bug Fix
