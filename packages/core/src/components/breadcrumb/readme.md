@@ -13,6 +13,13 @@
 | `href`   | `href`    | Contains a URL or a URL fragment that the hyperlink points to.                                                                                                    | `string`  | `undefined` |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ## CSS Custom Properties
 
 | Name                                        | Description                           |

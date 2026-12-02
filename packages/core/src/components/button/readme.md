@@ -19,6 +19,13 @@
 | `variant`    | `variant`    | The type of button to render. Valid values are `primary`, `secondary`, `warning`, `text` and `icon`. Default value is `primary`.                                                       | `"icon" \| "icon-secondary" \| "primary" \| "secondary" \| "text" \| "warning"` | `'primary'` |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ## CSS Custom Properties
 
 | Name                                                    | Description                                         |

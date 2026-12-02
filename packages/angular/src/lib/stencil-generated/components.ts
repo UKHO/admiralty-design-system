@@ -21,7 +21,7 @@ import { Components } from '@ukho/admiralty-core';
 })
 export class AdmiraltyAutocomplete {
   protected el: HTMLAdmiraltyAutocompleteElement;
-  @Output() admiraltyChange = new EventEmitter<CustomEvent<IAdmiraltyAutocompleteAutoCompleteChangeEventDetail>>();
+  @Output() admiraltyChange = new EventEmitter<AdmiraltyAutocompleteCustomEvent<IAdmiraltyAutocompleteAutoCompleteChangeEventDetail>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -29,13 +29,14 @@ export class AdmiraltyAutocomplete {
 }
 
 
+import type { AdmiraltyAutocompleteCustomEvent } from '@ukho/admiralty-core';
 import type { AutoCompleteChangeEventDetail as IAdmiraltyAutocompleteAutoCompleteChangeEventDetail } from '@ukho/admiralty-core';
 
 export declare interface AdmiraltyAutocomplete extends Components.AdmiraltyAutocomplete {
   /**
    * Emitted when the value has changed.
    */
-  admiraltyChange: EventEmitter<CustomEvent<IAdmiraltyAutocompleteAutoCompleteChangeEventDetail>>;
+  admiraltyChange: EventEmitter<AdmiraltyAutocompleteCustomEvent<IAdmiraltyAutocompleteAutoCompleteChangeEventDetail>>;
 }
 
 
@@ -167,9 +168,9 @@ export declare interface AdmiraltyCard extends Components.AdmiraltyCard {}
 })
 export class AdmiraltyCheckbox {
   protected el: HTMLAdmiraltyCheckboxElement;
-  @Output() admiraltyChange = new EventEmitter<CustomEvent<IAdmiraltyCheckboxCheckboxChangeEventDetail>>();
-  @Output() checkboxFocus = new EventEmitter<CustomEvent<FocusEvent>>();
-  @Output() checkboxBlur = new EventEmitter<CustomEvent<FocusEvent>>();
+  @Output() admiraltyChange = new EventEmitter<AdmiraltyCheckboxCustomEvent<IAdmiraltyCheckboxCheckboxChangeEventDetail>>();
+  @Output() checkboxFocus = new EventEmitter<AdmiraltyCheckboxCustomEvent<FocusEvent>>();
+  @Output() checkboxBlur = new EventEmitter<AdmiraltyCheckboxCustomEvent<FocusEvent>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -177,21 +178,22 @@ export class AdmiraltyCheckbox {
 }
 
 
+import type { AdmiraltyCheckboxCustomEvent } from '@ukho/admiralty-core';
 import type { CheckboxChangeEventDetail as IAdmiraltyCheckboxCheckboxChangeEventDetail } from '@ukho/admiralty-core';
 
 export declare interface AdmiraltyCheckbox extends Components.AdmiraltyCheckbox {
   /**
    * Event is fired when the form control changes state @event admiraltyChange
    */
-  admiraltyChange: EventEmitter<CustomEvent<IAdmiraltyCheckboxCheckboxChangeEventDetail>>;
+  admiraltyChange: EventEmitter<AdmiraltyCheckboxCustomEvent<IAdmiraltyCheckboxCheckboxChangeEventDetail>>;
   /**
    * Event is fired when the form control gains focus @event checkboxFocus
    */
-  checkboxFocus: EventEmitter<CustomEvent<FocusEvent>>;
+  checkboxFocus: EventEmitter<AdmiraltyCheckboxCustomEvent<FocusEvent>>;
   /**
    * Event is fired when the form control loses focus @event checkboxBlur
    */
-  checkboxBlur: EventEmitter<CustomEvent<FocusEvent>>;
+  checkboxBlur: EventEmitter<AdmiraltyCheckboxCustomEvent<FocusEvent>>;
 }
 
 
@@ -209,7 +211,7 @@ export declare interface AdmiraltyCheckbox extends Components.AdmiraltyCheckbox 
 })
 export class AdmiraltyColourBlock {
   protected el: HTMLAdmiraltyColourBlockElement;
-  @Output() colourBlockLinkClicked = new EventEmitter<CustomEvent<string>>();
+  @Output() colourBlockLinkClicked = new EventEmitter<AdmiraltyColourBlockCustomEvent<string>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -217,11 +219,13 @@ export class AdmiraltyColourBlock {
 }
 
 
+import type { AdmiraltyColourBlockCustomEvent } from '@ukho/admiralty-core';
+
 export declare interface AdmiraltyColourBlock extends Components.AdmiraltyColourBlock {
   /**
    * An event emitted when this Colour Block link is clicked
    */
-  colourBlockLinkClicked: EventEmitter<CustomEvent<string>>;
+  colourBlockLinkClicked: EventEmitter<AdmiraltyColourBlockCustomEvent<string>>;
 }
 
 
@@ -285,7 +289,7 @@ export declare interface AdmiraltyErrorSummary extends Components.AdmiraltyError
 })
 export class AdmiraltyExpansion {
   protected el: HTMLAdmiraltyExpansionElement;
-  @Output() toggled = new EventEmitter<CustomEvent<boolean>>();
+  @Output() toggled = new EventEmitter<AdmiraltyExpansionCustomEvent<boolean>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -293,11 +297,13 @@ export class AdmiraltyExpansion {
 }
 
 
+import type { AdmiraltyExpansionCustomEvent } from '@ukho/admiralty-core';
+
 export declare interface AdmiraltyExpansion extends Components.AdmiraltyExpansion {
   /**
    * The event that is dispatched when the expanded status is toggled.
    */
-  toggled: EventEmitter<CustomEvent<boolean>>;
+  toggled: EventEmitter<AdmiraltyExpansionCustomEvent<boolean>>;
 }
 
 
@@ -315,7 +321,7 @@ export declare interface AdmiraltyExpansion extends Components.AdmiraltyExpansio
 })
 export class AdmiraltyFileInput {
   protected el: HTMLAdmiraltyFileInputElement;
-  @Output() fileInputChange = new EventEmitter<CustomEvent<IAdmiraltyFileInputFileInputChangeEventDetail>>();
+  @Output() fileInputChange = new EventEmitter<AdmiraltyFileInputCustomEvent<IAdmiraltyFileInputFileInputChangeEventDetail>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -323,13 +329,14 @@ export class AdmiraltyFileInput {
 }
 
 
+import type { AdmiraltyFileInputCustomEvent } from '@ukho/admiralty-core';
 import type { FileInputChangeEventDetail as IAdmiraltyFileInputFileInputChangeEventDetail } from '@ukho/admiralty-core';
 
 export declare interface AdmiraltyFileInput extends Components.AdmiraltyFileInput {
   /**
    * Emitted when the added file(s) changes
    */
-  fileInputChange: EventEmitter<CustomEvent<IAdmiraltyFileInputFileInputChangeEventDetail>>;
+  fileInputChange: EventEmitter<AdmiraltyFileInputCustomEvent<IAdmiraltyFileInputFileInputChangeEventDetail>>;
 }
 
 
@@ -347,8 +354,8 @@ export declare interface AdmiraltyFileInput extends Components.AdmiraltyFileInpu
 })
 export class AdmiraltyFilter {
   protected el: HTMLAdmiraltyFilterElement;
-  @Output() filterCleared = new EventEmitter<CustomEvent<void>>();
-  @Output() filterApplied = new EventEmitter<CustomEvent<void>>();
+  @Output() filterCleared = new EventEmitter<AdmiraltyFilterCustomEvent<void>>();
+  @Output() filterApplied = new EventEmitter<AdmiraltyFilterCustomEvent<void>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -356,15 +363,17 @@ export class AdmiraltyFilter {
 }
 
 
+import type { AdmiraltyFilterCustomEvent } from '@ukho/admiralty-core';
+
 export declare interface AdmiraltyFilter extends Components.AdmiraltyFilter {
   /**
    * Event that is emitted when the filters are cleared
    */
-  filterCleared: EventEmitter<CustomEvent<void>>;
+  filterCleared: EventEmitter<AdmiraltyFilterCustomEvent<void>>;
   /**
    * Event that is emitted when the filters are applied
    */
-  filterApplied: EventEmitter<CustomEvent<void>>;
+  filterApplied: EventEmitter<AdmiraltyFilterCustomEvent<void>>;
 }
 
 
@@ -428,7 +437,7 @@ export declare interface AdmiraltyFooter extends Components.AdmiraltyFooter {}
 })
 export class AdmiraltyHeader {
   protected el: HTMLAdmiraltyHeaderElement;
-  @Output() titledClicked = new EventEmitter<CustomEvent<string>>();
+  @Output() titledClicked = new EventEmitter<AdmiraltyHeaderCustomEvent<string>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -436,11 +445,13 @@ export class AdmiraltyHeader {
 }
 
 
+import type { AdmiraltyHeaderCustomEvent } from '@ukho/admiralty-core';
+
 export declare interface AdmiraltyHeader extends Components.AdmiraltyHeader {
   /**
    * Emits an event that can be listened to when the title in the header is clicked
    */
-  titledClicked: EventEmitter<CustomEvent<string>>;
+  titledClicked: EventEmitter<AdmiraltyHeaderCustomEvent<string>>;
 }
 
 
@@ -458,7 +469,7 @@ export declare interface AdmiraltyHeader extends Components.AdmiraltyHeader {
 })
 export class AdmiraltyHeaderMenuItem {
   protected el: HTMLAdmiraltyHeaderMenuItemElement;
-  @Output() menuItemClick = new EventEmitter<CustomEvent<void>>();
+  @Output() menuItemClick = new EventEmitter<AdmiraltyHeaderMenuItemCustomEvent<void>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -466,11 +477,13 @@ export class AdmiraltyHeaderMenuItem {
 }
 
 
+import type { AdmiraltyHeaderMenuItemCustomEvent } from '@ukho/admiralty-core';
+
 export declare interface AdmiraltyHeaderMenuItem extends Components.AdmiraltyHeaderMenuItem {
   /**
    * The event that is fired when a user clicks on the menu
    */
-  menuItemClick: EventEmitter<CustomEvent<void>>;
+  menuItemClick: EventEmitter<AdmiraltyHeaderMenuItemCustomEvent<void>>;
 }
 
 
@@ -488,7 +501,7 @@ export declare interface AdmiraltyHeaderMenuItem extends Components.AdmiraltyHea
 })
 export class AdmiraltyHeaderMenuLink {
   protected el: HTMLAdmiraltyHeaderMenuLinkElement;
-  @Output() menuItemClick = new EventEmitter<CustomEvent<void>>();
+  @Output() menuItemClick = new EventEmitter<AdmiraltyHeaderMenuLinkCustomEvent<void>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -496,11 +509,13 @@ export class AdmiraltyHeaderMenuLink {
 }
 
 
+import type { AdmiraltyHeaderMenuLinkCustomEvent } from '@ukho/admiralty-core';
+
 export declare interface AdmiraltyHeaderMenuLink extends Components.AdmiraltyHeaderMenuLink {
   /**
    * The event that is fired when a user clicks on the menu.
    */
-  menuItemClick: EventEmitter<CustomEvent<void>>;
+  menuItemClick: EventEmitter<AdmiraltyHeaderMenuLinkCustomEvent<void>>;
 }
 
 
@@ -518,9 +533,9 @@ export declare interface AdmiraltyHeaderMenuLink extends Components.AdmiraltyHea
 })
 export class AdmiraltyHeaderProfile {
   protected el: HTMLAdmiraltyHeaderProfileElement;
-  @Output() signInClicked = new EventEmitter<CustomEvent<void>>();
-  @Output() yourAccountClicked = new EventEmitter<CustomEvent<void>>();
-  @Output() signOutClicked = new EventEmitter<CustomEvent<void>>();
+  @Output() signInClicked = new EventEmitter<AdmiraltyHeaderProfileCustomEvent<void>>();
+  @Output() yourAccountClicked = new EventEmitter<AdmiraltyHeaderProfileCustomEvent<void>>();
+  @Output() signOutClicked = new EventEmitter<AdmiraltyHeaderProfileCustomEvent<void>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -528,22 +543,24 @@ export class AdmiraltyHeaderProfile {
 }
 
 
+import type { AdmiraltyHeaderProfileCustomEvent } from '@ukho/admiralty-core';
+
 export declare interface AdmiraltyHeaderProfile extends Components.AdmiraltyHeaderProfile {
   /**
    * The event that is fired when the user clicks on
 the sign in button
    */
-  signInClicked: EventEmitter<CustomEvent<void>>;
+  signInClicked: EventEmitter<AdmiraltyHeaderProfileCustomEvent<void>>;
   /**
    * The event that is fired when the user clicks on the
 'Your account' button
    */
-  yourAccountClicked: EventEmitter<CustomEvent<void>>;
+  yourAccountClicked: EventEmitter<AdmiraltyHeaderProfileCustomEvent<void>>;
   /**
    * The event that is fired when the user clicks on the
 'sign out' button
    */
-  signOutClicked: EventEmitter<CustomEvent<void>>;
+  signOutClicked: EventEmitter<AdmiraltyHeaderProfileCustomEvent<void>>;
 }
 
 
@@ -561,7 +578,7 @@ the sign in button
 })
 export class AdmiraltyHeaderSubMenuItem {
   protected el: HTMLAdmiraltyHeaderSubMenuItemElement;
-  @Output() subMenuItemClick = new EventEmitter<CustomEvent<string>>();
+  @Output() subMenuItemClick = new EventEmitter<AdmiraltyHeaderSubMenuItemCustomEvent<string>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -569,12 +586,14 @@ export class AdmiraltyHeaderSubMenuItem {
 }
 
 
+import type { AdmiraltyHeaderSubMenuItemCustomEvent } from '@ukho/admiralty-core';
+
 export declare interface AdmiraltyHeaderSubMenuItem extends Components.AdmiraltyHeaderSubMenuItem {
   /**
    * The event that is fired when a user clicks on the menu item.
 Event contains the menu item text.
    */
-  subMenuItemClick: EventEmitter<CustomEvent<string>>;
+  subMenuItemClick: EventEmitter<AdmiraltyHeaderSubMenuItemCustomEvent<string>>;
 }
 
 
@@ -683,8 +702,8 @@ export declare interface AdmiraltyIconSideBar extends Components.AdmiraltyIconSi
 })
 export class AdmiraltyIconSideBarItem {
   protected el: HTMLAdmiraltyIconSideBarItemElement;
-  @Output() toggled = new EventEmitter<CustomEvent<boolean>>();
-  @Output() iconSideBarItemClick = new EventEmitter<CustomEvent<string>>();
+  @Output() toggled = new EventEmitter<AdmiraltyIconSideBarItemCustomEvent<boolean>>();
+  @Output() iconSideBarItemClick = new EventEmitter<AdmiraltyIconSideBarItemCustomEvent<string>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -692,15 +711,17 @@ export class AdmiraltyIconSideBarItem {
 }
 
 
+import type { AdmiraltyIconSideBarItemCustomEvent } from '@ukho/admiralty-core';
+
 export declare interface AdmiraltyIconSideBarItem extends Components.AdmiraltyIconSideBarItem {
   /**
    * The event that is dispatched when the expanded status is toggled.
    */
-  toggled: EventEmitter<CustomEvent<boolean>>;
+  toggled: EventEmitter<AdmiraltyIconSideBarItemCustomEvent<boolean>>;
   /**
    * An event emitted when this Side Bar item is selected containing the sideBarItemId
    */
-  iconSideBarItemClick: EventEmitter<CustomEvent<string>>;
+  iconSideBarItemClick: EventEmitter<AdmiraltyIconSideBarItemCustomEvent<string>>;
 }
 
 
@@ -718,9 +739,9 @@ export declare interface AdmiraltyIconSideBarItem extends Components.AdmiraltyIc
 })
 export class AdmiraltyInput {
   protected el: HTMLAdmiraltyInputElement;
-  @Output() admiraltyInput = new EventEmitter<CustomEvent<IAdmiraltyInputInputChangeEventDetail>>();
-  @Output() admiraltyFocus = new EventEmitter<CustomEvent<FocusEvent>>();
-  @Output() admiraltyBlur = new EventEmitter<CustomEvent<FocusEvent>>();
+  @Output() admiraltyInput = new EventEmitter<AdmiraltyInputCustomEvent<IAdmiraltyInputInputChangeEventDetail>>();
+  @Output() admiraltyFocus = new EventEmitter<AdmiraltyInputCustomEvent<FocusEvent>>();
+  @Output() admiraltyBlur = new EventEmitter<AdmiraltyInputCustomEvent<FocusEvent>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -728,21 +749,22 @@ export class AdmiraltyInput {
 }
 
 
+import type { AdmiraltyInputCustomEvent } from '@ukho/admiralty-core';
 import type { InputChangeEventDetail as IAdmiraltyInputInputChangeEventDetail } from '@ukho/admiralty-core';
 
 export declare interface AdmiraltyInput extends Components.AdmiraltyInput {
   /**
    * Emitted when the value has changed.
    */
-  admiraltyInput: EventEmitter<CustomEvent<IAdmiraltyInputInputChangeEventDetail>>;
+  admiraltyInput: EventEmitter<AdmiraltyInputCustomEvent<IAdmiraltyInputInputChangeEventDetail>>;
   /**
    * Emitted when the input gains focus.
    */
-  admiraltyFocus: EventEmitter<CustomEvent<FocusEvent>>;
+  admiraltyFocus: EventEmitter<AdmiraltyInputCustomEvent<FocusEvent>>;
   /**
    * Emitted when the input loses focus.
    */
-  admiraltyBlur: EventEmitter<CustomEvent<FocusEvent>>;
+  admiraltyBlur: EventEmitter<AdmiraltyInputCustomEvent<FocusEvent>>;
 }
 
 
@@ -851,7 +873,7 @@ export declare interface AdmiraltyModalDialog extends Components.AdmiraltyModalD
 })
 export class AdmiraltyPaginator {
   protected el: HTMLAdmiraltyPaginatorElement;
-  @Output() pageChange = new EventEmitter<CustomEvent<number>>();
+  @Output() pageChange = new EventEmitter<AdmiraltyPaginatorCustomEvent<number>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -859,12 +881,14 @@ export class AdmiraltyPaginator {
 }
 
 
+import type { AdmiraltyPaginatorCustomEvent } from '@ukho/admiralty-core';
+
 export declare interface AdmiraltyPaginator extends Components.AdmiraltyPaginator {
   /**
    * Dispatched when the previous or next button is pressed. The event detail contains
 the requested page number.
    */
-  pageChange: EventEmitter<CustomEvent<number>>;
+  pageChange: EventEmitter<AdmiraltyPaginatorCustomEvent<number>>;
 }
 
 
@@ -951,7 +975,7 @@ export declare interface AdmiraltyProgressBar extends Components.AdmiraltyProgre
 })
 export class AdmiraltyProgressTracker {
   protected el: HTMLAdmiraltyProgressTrackerElement;
-  @Output() stepClicked = new EventEmitter<CustomEvent<IAdmiraltyProgressTrackerStepNavigationDetail>>();
+  @Output() stepClicked = new EventEmitter<AdmiraltyProgressTrackerCustomEvent<IAdmiraltyProgressTrackerStepNavigationDetail>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -959,13 +983,14 @@ export class AdmiraltyProgressTracker {
 }
 
 
+import type { AdmiraltyProgressTrackerCustomEvent } from '@ukho/admiralty-core';
 import type { StepNavigationDetail as IAdmiraltyProgressTrackerStepNavigationDetail } from '@ukho/admiralty-core';
 
 export declare interface AdmiraltyProgressTracker extends Components.AdmiraltyProgressTracker {
   /**
    * Emitted when user clicks on a step
    */
-  stepClicked: EventEmitter<CustomEvent<IAdmiraltyProgressTrackerStepNavigationDetail>>;
+  stepClicked: EventEmitter<AdmiraltyProgressTrackerCustomEvent<IAdmiraltyProgressTrackerStepNavigationDetail>>;
 }
 
 
@@ -1006,9 +1031,9 @@ export declare interface AdmiraltyProgressTrackerStep extends Components.Admiral
 })
 export class AdmiraltyRadio {
   protected el: HTMLAdmiraltyRadioElement;
-  @Output() admiraltyFocus = new EventEmitter<CustomEvent<void>>();
-  @Output() admiraltyBlur = new EventEmitter<CustomEvent<void>>();
-  @Output() admiraltyChange = new EventEmitter<CustomEvent<void>>();
+  @Output() admiraltyFocus = new EventEmitter<AdmiraltyRadioCustomEvent<void>>();
+  @Output() admiraltyBlur = new EventEmitter<AdmiraltyRadioCustomEvent<void>>();
+  @Output() admiraltyChange = new EventEmitter<AdmiraltyRadioCustomEvent<void>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -1016,19 +1041,21 @@ export class AdmiraltyRadio {
 }
 
 
+import type { AdmiraltyRadioCustomEvent } from '@ukho/admiralty-core';
+
 export declare interface AdmiraltyRadio extends Components.AdmiraltyRadio {
   /**
    * Emitted when the radio button gains focus.
    */
-  admiraltyFocus: EventEmitter<CustomEvent<void>>;
+  admiraltyFocus: EventEmitter<AdmiraltyRadioCustomEvent<void>>;
   /**
    * Emitted when the radio button loses focus.
    */
-  admiraltyBlur: EventEmitter<CustomEvent<void>>;
+  admiraltyBlur: EventEmitter<AdmiraltyRadioCustomEvent<void>>;
   /**
    * Emitted when the radio is selected
    */
-  admiraltyChange: EventEmitter<CustomEvent<void>>;
+  admiraltyChange: EventEmitter<AdmiraltyRadioCustomEvent<void>>;
 }
 
 
@@ -1046,7 +1073,7 @@ export declare interface AdmiraltyRadio extends Components.AdmiraltyRadio {
 })
 export class AdmiraltyRadioGroup {
   protected el: HTMLAdmiraltyRadioGroupElement;
-  @Output() admiraltyChange = new EventEmitter<CustomEvent<IAdmiraltyRadioGroupRadioGroupChangeEventDetail>>();
+  @Output() admiraltyChange = new EventEmitter<AdmiraltyRadioGroupCustomEvent<IAdmiraltyRadioGroupRadioGroupChangeEventDetail>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -1054,13 +1081,14 @@ export class AdmiraltyRadioGroup {
 }
 
 
+import type { AdmiraltyRadioGroupCustomEvent } from '@ukho/admiralty-core';
 import type { RadioGroupChangeEventDetail as IAdmiraltyRadioGroupRadioGroupChangeEventDetail } from '@ukho/admiralty-core';
 
 export declare interface AdmiraltyRadioGroup extends Components.AdmiraltyRadioGroup {
   /**
    * Event fired when the checked radio button changes
    */
-  admiraltyChange: EventEmitter<CustomEvent<IAdmiraltyRadioGroupRadioGroupChangeEventDetail>>;
+  admiraltyChange: EventEmitter<AdmiraltyRadioGroupCustomEvent<IAdmiraltyRadioGroupRadioGroupChangeEventDetail>>;
 }
 
 
@@ -1078,7 +1106,7 @@ export declare interface AdmiraltyRadioGroup extends Components.AdmiraltyRadioGr
 })
 export class AdmiraltyReadMore {
   protected el: HTMLAdmiraltyReadMoreElement;
-  @Output() admiraltyToggled = new EventEmitter<CustomEvent<boolean>>();
+  @Output() admiraltyToggled = new EventEmitter<AdmiraltyReadMoreCustomEvent<boolean>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -1086,11 +1114,13 @@ export class AdmiraltyReadMore {
 }
 
 
+import type { AdmiraltyReadMoreCustomEvent } from '@ukho/admiralty-core';
+
 export declare interface AdmiraltyReadMore extends Components.AdmiraltyReadMore {
   /**
    * The event that is dispatched when the expanded status is toggled.
    */
-  admiraltyToggled: EventEmitter<CustomEvent<boolean>>;
+  admiraltyToggled: EventEmitter<AdmiraltyReadMoreCustomEvent<boolean>>;
 }
 
 
@@ -1108,8 +1138,8 @@ export declare interface AdmiraltyReadMore extends Components.AdmiraltyReadMore 
 })
 export class AdmiraltySelect {
   protected el: HTMLAdmiraltySelectElement;
-  @Output() admiraltyChange = new EventEmitter<CustomEvent<IAdmiraltySelectSelectChangeEventDetail>>();
-  @Output() admiraltyBlur = new EventEmitter<CustomEvent<void>>();
+  @Output() admiraltyChange = new EventEmitter<AdmiraltySelectCustomEvent<IAdmiraltySelectSelectChangeEventDetail>>();
+  @Output() admiraltyBlur = new EventEmitter<AdmiraltySelectCustomEvent<void>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -1117,17 +1147,18 @@ export class AdmiraltySelect {
 }
 
 
+import type { AdmiraltySelectCustomEvent } from '@ukho/admiralty-core';
 import type { SelectChangeEventDetail as IAdmiraltySelectSelectChangeEventDetail } from '@ukho/admiralty-core';
 
 export declare interface AdmiraltySelect extends Components.AdmiraltySelect {
   /**
    * Emitted when the value has changed.
    */
-  admiraltyChange: EventEmitter<CustomEvent<IAdmiraltySelectSelectChangeEventDetail>>;
+  admiraltyChange: EventEmitter<AdmiraltySelectCustomEvent<IAdmiraltySelectSelectChangeEventDetail>>;
   /**
    * Emitted when the component loses focus.
    */
-  admiraltyBlur: EventEmitter<CustomEvent<void>>;
+  admiraltyBlur: EventEmitter<AdmiraltySelectCustomEvent<void>>;
 }
 
 
@@ -1168,7 +1199,7 @@ export declare interface AdmiraltySideNav extends Components.AdmiraltySideNav {}
 })
 export class AdmiraltySideNavItem {
   protected el: HTMLAdmiraltySideNavItemElement;
-  @Output() sideNavItemSelected = new EventEmitter<CustomEvent<string>>();
+  @Output() sideNavItemSelected = new EventEmitter<AdmiraltySideNavItemCustomEvent<string>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -1176,11 +1207,13 @@ export class AdmiraltySideNavItem {
 }
 
 
+import type { AdmiraltySideNavItemCustomEvent } from '@ukho/admiralty-core';
+
 export declare interface AdmiraltySideNavItem extends Components.AdmiraltySideNavItem {
   /**
    * An event emitted when this Side Nav item is selected containing the sideNavItemId
    */
-  sideNavItemSelected: EventEmitter<CustomEvent<string>>;
+  sideNavItemSelected: EventEmitter<AdmiraltySideNavItemCustomEvent<string>>;
 }
 
 
@@ -1267,7 +1300,7 @@ export declare interface AdmiraltyTab extends Components.AdmiraltyTab {}
 })
 export class AdmiraltyTabGroup {
   protected el: HTMLAdmiraltyTabGroupElement;
-  @Output() admiraltyTabSelected = new EventEmitter<CustomEvent<number>>();
+  @Output() admiraltyTabSelected = new EventEmitter<AdmiraltyTabGroupCustomEvent<number>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -1275,9 +1308,11 @@ export class AdmiraltyTabGroup {
 }
 
 
+import type { AdmiraltyTabGroupCustomEvent } from '@ukho/admiralty-core';
+
 export declare interface AdmiraltyTabGroup extends Components.AdmiraltyTabGroup {
 
-  admiraltyTabSelected: EventEmitter<CustomEvent<number>>;
+  admiraltyTabSelected: EventEmitter<AdmiraltyTabGroupCustomEvent<number>>;
 }
 
 
@@ -1384,7 +1419,7 @@ export declare interface AdmiraltyTableHeader extends Components.AdmiraltyTableH
 })
 export class AdmiraltyTableHeaderCell {
   protected el: HTMLAdmiraltyTableHeaderCellElement;
-  @Output() admiraltySortChange = new EventEmitter<CustomEvent<{ direction: 'none' | 'ascending' | 'descending' }>>();
+  @Output() admiraltySortChange = new EventEmitter<AdmiraltyTableHeaderCellCustomEvent<{ direction: 'none' | 'ascending' | 'descending' }>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -1392,12 +1427,14 @@ export class AdmiraltyTableHeaderCell {
 }
 
 
+import type { AdmiraltyTableHeaderCellCustomEvent } from '@ukho/admiralty-core';
+
 export declare interface AdmiraltyTableHeaderCell extends Components.AdmiraltyTableHeaderCell {
   /**
    * Emitted when the user clicks the sort button. The `detail` contains the
 new `direction` value (`'ascending'`, `'descending'`, or `'none'`).
    */
-  admiraltySortChange: EventEmitter<CustomEvent<{ direction: 'none' | 'ascending' | 'descending' }>>;
+  admiraltySortChange: EventEmitter<AdmiraltyTableHeaderCellCustomEvent<{ direction: 'none' | 'ascending' | 'descending' }>>;
 }
 
 
@@ -1460,8 +1497,8 @@ export declare interface AdmiraltyTextSideBar extends Components.AdmiraltyTextSi
 })
 export class AdmiraltyTextSideBarItem {
   protected el: HTMLAdmiraltyTextSideBarItemElement;
-  @Output() toggled = new EventEmitter<CustomEvent<boolean>>();
-  @Output() textSideBarItemClick = new EventEmitter<CustomEvent<string>>();
+  @Output() toggled = new EventEmitter<AdmiraltyTextSideBarItemCustomEvent<boolean>>();
+  @Output() textSideBarItemClick = new EventEmitter<AdmiraltyTextSideBarItemCustomEvent<string>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -1469,15 +1506,17 @@ export class AdmiraltyTextSideBarItem {
 }
 
 
+import type { AdmiraltyTextSideBarItemCustomEvent } from '@ukho/admiralty-core';
+
 export declare interface AdmiraltyTextSideBarItem extends Components.AdmiraltyTextSideBarItem {
   /**
    * The event that is dispatched when the expanded status is toggled.
    */
-  toggled: EventEmitter<CustomEvent<boolean>>;
+  toggled: EventEmitter<AdmiraltyTextSideBarItemCustomEvent<boolean>>;
   /**
    * An event emitted when this Side Bar item is selected containing the sideBarItemId
    */
-  textSideBarItemClick: EventEmitter<CustomEvent<string>>;
+  textSideBarItemClick: EventEmitter<AdmiraltyTextSideBarItemCustomEvent<string>>;
 }
 
 
@@ -1495,8 +1534,8 @@ export declare interface AdmiraltyTextSideBarItem extends Components.AdmiraltyTe
 })
 export class AdmiraltyTextarea {
   protected el: HTMLAdmiraltyTextareaElement;
-  @Output() textareaBlur = new EventEmitter<CustomEvent<any>>();
-  @Output() admiraltyInput = new EventEmitter<CustomEvent<IAdmiraltyTextareaTextAreaChangeEventDetail>>();
+  @Output() textareaBlur = new EventEmitter<AdmiraltyTextareaCustomEvent<any>>();
+  @Output() admiraltyInput = new EventEmitter<AdmiraltyTextareaCustomEvent<IAdmiraltyTextareaTextAreaChangeEventDetail>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -1504,17 +1543,18 @@ export class AdmiraltyTextarea {
 }
 
 
+import type { AdmiraltyTextareaCustomEvent } from '@ukho/admiralty-core';
 import type { TextAreaChangeEventDetail as IAdmiraltyTextareaTextAreaChangeEventDetail } from '@ukho/admiralty-core';
 
 export declare interface AdmiraltyTextarea extends Components.AdmiraltyTextarea {
   /**
    * Event is fired when the form control loses focus @event textareaBlur
    */
-  textareaBlur: EventEmitter<CustomEvent<any>>;
+  textareaBlur: EventEmitter<AdmiraltyTextareaCustomEvent<any>>;
   /**
    * Event is fired when the form control changes @event admiraltyChange
    */
-  admiraltyInput: EventEmitter<CustomEvent<IAdmiraltyTextareaTextAreaChangeEventDetail>>;
+  admiraltyInput: EventEmitter<AdmiraltyTextareaCustomEvent<IAdmiraltyTextareaTextAreaChangeEventDetail>>;
 }
 
 
@@ -1532,7 +1572,7 @@ export declare interface AdmiraltyTextarea extends Components.AdmiraltyTextarea 
 })
 export class AdmiraltyThemeToggle {
   protected el: HTMLAdmiraltyThemeToggleElement;
-  @Output() admiraltyThemeChange = new EventEmitter<CustomEvent<IAdmiraltyThemeToggleThemeToggleChangeEventDetail>>();
+  @Output() admiraltyThemeChange = new EventEmitter<AdmiraltyThemeToggleCustomEvent<IAdmiraltyThemeToggleThemeToggleChangeEventDetail>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -1540,13 +1580,14 @@ export class AdmiraltyThemeToggle {
 }
 
 
+import type { AdmiraltyThemeToggleCustomEvent } from '@ukho/admiralty-core';
 import type { ThemeToggleChangeEventDetail as IAdmiraltyThemeToggleThemeToggleChangeEventDetail } from '@ukho/admiralty-core';
 
 export declare interface AdmiraltyThemeToggle extends Components.AdmiraltyThemeToggle {
   /**
    * Event is fired when the theme preference changes @event admiraltyThemeChange
    */
-  admiraltyThemeChange: EventEmitter<CustomEvent<IAdmiraltyThemeToggleThemeToggleChangeEventDetail>>;
+  admiraltyThemeChange: EventEmitter<AdmiraltyThemeToggleCustomEvent<IAdmiraltyThemeToggleThemeToggleChangeEventDetail>>;
 }
 
 

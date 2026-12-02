@@ -1,5 +1,6 @@
 # admiralty-tab
 
+The tab element is the tab panel; its content remains inside the element.
 
 
 <!-- Auto Generated Below -->
@@ -12,6 +13,13 @@
 | `label`        | `label`          | Tab label                                                            | `string` | `''`    |
 | `tabContentId` | `tab-content-id` | Tab content Id.  To be set internally by parent tab group component. | `string` | `""`    |
 | `tabLabelId`   | `tab-label-id`   | Tab label Id.  To be set internally by parent tab group component.   | `string` | `""`    |
+
+
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
 
 
 ## CSS Custom Properties

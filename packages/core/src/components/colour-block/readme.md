@@ -26,6 +26,13 @@
 | `colourBlockLinkClicked` | An event emitted when this Colour Block link is clicked | `CustomEvent<string>` |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ## CSS Custom Properties
 
 | Name                                                    | Description                                                   |

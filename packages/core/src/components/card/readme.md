@@ -12,6 +12,13 @@
 | `heading` | `heading` | The title of the card. | `string` | `undefined` |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ## CSS Custom Properties
 
 | Name                                           | Description                                       |

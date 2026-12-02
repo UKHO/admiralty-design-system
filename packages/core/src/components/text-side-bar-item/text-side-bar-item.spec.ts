@@ -52,7 +52,7 @@ describe('admiralty-text-side-bar-item', () => {
     });
 
     expect(page.root).toEqualHtml(`
-      <admiralty-text-side-bar-item active="false" data-text-side-bar-item-id="text-side-bar-item-3" href="/test" item-text="Test">
+      <admiralty-text-side-bar-item data-text-side-bar-item-id="text-side-bar-item-3" href="/test" item-text="Test">
         <li>
           <div class="expandable-item">
             <button class="expandable-item-button" id="text-side-bar-item-button-3">

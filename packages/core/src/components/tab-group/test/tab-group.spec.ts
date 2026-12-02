@@ -1,5 +1,6 @@
 import { newSpecPage } from '@stencil/core/testing';
 import { TabGroupComponent } from '../tab-group';
+import { TabComponent } from '../../tab/tab';
 
 describe('admiralty-tab-group', () => {
   it('renders', async () => {
@@ -74,5 +75,28 @@ describe('admiralty-tab-group', () => {
         </admiralty-tab>
       </admiralty-tab-group>
     `);
+  });
+
+  it('keeps tab content in its host when changing tabs', async () => {
+    const page = await newSpecPage({
+      components: [TabGroupComponent, TabComponent],
+      html: `<admiralty-tab-group>
+        <admiralty-tab label="First"><div>First content</div></admiralty-tab>
+        <admiralty-tab label="Second"><div>Second content</div></admiralty-tab>
+      </admiralty-tab-group>`,
+    });
+
+    const tabs = page.root.querySelectorAll('admiralty-tab');
+    const panels = page.root.querySelectorAll('[role="tabpanel"]');
+    expect(panels[0]).toBe(tabs[0]);
+    expect(panels[1]).toBe(tabs[1]);
+    expect(tabs[0].querySelector('div').parentElement).toBe(tabs[0]);
+    expect(panels[0].classList.contains('active')).toBe(true);
+
+    page.root.querySelectorAll('button')[1].click();
+    await page.waitForChanges();
+    expect(panels[0].classList.contains('active')).toBe(false);
+    expect(panels[1].classList.contains('active')).toBe(true);
+    expect(panels[1].getAttribute('tabindex')).toBe('0');
   });
 });
