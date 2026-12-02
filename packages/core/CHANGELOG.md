@@ -1,3 +1,15 @@
+# v5.10.1 (Wed Dec 02 2026)
+
+#### 🐛 Bug Fix
+
+- fix: skip link fails AA contrast checker in dark mode [#548](https://github.com/UKHO/admiralty-design-system/pull/548) ([@UKHOGreg](https://github.com/UKHOGreg))
+
+#### Authors: 1
+
+- Greg Williams ([@UKHOGreg](https://github.com/UKHOGreg))
+
+---
+
 # v5.10.0 (Wed Dec 02 2026)
 
 #### 🚀 Enhancement
