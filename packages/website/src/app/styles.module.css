@@ -33,7 +33,7 @@
   overflow-y: auto;
 }
 
-.mainContent ul li {
+.mainContent ul li:not(:where(:global(.playground-container) *)) {
   display: list-item;
   padding-left: 1.5em;
   text-indent: -1.5em;
