@@ -1,5 +1,5 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Auto detect text files and use LF line endings
+* text=auto eol=lf
 *.sh    text    eol=lf
 *.png   binary
 *.eot   binary
