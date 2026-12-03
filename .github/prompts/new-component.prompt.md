@@ -45,13 +45,17 @@ Once you have all answers, generate the following files. Use the patterns from `
   - one test per significant prop variant
 
 **`packages/core/src/components/{name}/{name}.stories.ts`**
-- `Meta` + `StoryObj<{ComponentClass}>` using `@storybook/web-components` and `lit` `html` template tag
+- `Meta` + `StoryObj<{ComponentClass}>` using `@storybook/web-components-vite` and `lit` `html` template tag
 - A `Standard` story plus one story per key visual variant
 
 **`packages/website/src/app/components/{name}/{name}.mdx`**
 - MDX page following the structure of `packages/website/src/app/components/button/button.mdx`
 - Sections: intro paragraph, ## Props, ## Events, ## Methods, ## CSS Shadow Parts, ## CSS Custom Properties, ## Slots
 - Each API section imports from `@docs/{name}/props.mdx` etc. (generated, so leave the import in place even though the file doesn't exist until `pnpm build:docs` is run)
+
+**`packages/website/src/app/components/{name}/page.tsx`**
+- App Router page following `packages/website/src/app/components/button/page.tsx`
+- Import `{Name}Page` from `./{name}.mdx` and render it in the default page export
 
 ---
 
@@ -64,4 +68,3 @@ Once you have all answers, generate the following files. Use the patterns from `
   pnpm build:all
   cd packages/core && pnpm test:spec
   ```
-

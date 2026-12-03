@@ -25,7 +25,6 @@ Run in this order and report each result:
 2. `cd packages/core && pnpm test:spec`
 
 ## CI/release facts used by agents
-- CI uses Node `20.x` (`.github/workflows/*.yml`).
+- CI uses Node `24.x` (`.github/workflows/*.yml`).
 - Release checks include `build`, `test-core-spec`, and `chromatic-deployment` (`package.json` auto config).
-- Release flow runs build/test jobs, `auto shipit`, then release notification email (`.github/workflows/build.yml`, `.github/workflows/actions/release-packages/action.yml`, `.github/workflows/actions/release-email/action.yml`).
-
+- Release flow runs build/test jobs, downloads core/angular/react build artifacts, then runs `auto shipit` (`.github/workflows/build.yml`, `.github/workflows/actions/release-packages/action.yml`).
