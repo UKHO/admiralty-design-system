@@ -8,6 +8,7 @@ import {
   AdmiraltyTableRow,
 } from "@ukho/admiralty-react";
 import CopyCodeSnippet from "@/components/copy-code-snippet/copy-code-snippet";
+import styles from "./app/styles.module.css";
 
 // This file allows you to provide custom React components
 // to be used in MDX files. You can import and use any
@@ -24,6 +25,8 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     tr: ({ children }) => <AdmiraltyTableRow>{children}</AdmiraltyTableRow>,
     td: ({ children }) => <AdmiraltyTableCell>{children}</AdmiraltyTableCell>,
     pre: ({ children }) => <CopyCodeSnippet>{children}</CopyCodeSnippet>,
+    li: ({ children }) => <li className={styles.proseListItem}>{children}</li>,
     ...components,
   };
 }
+
