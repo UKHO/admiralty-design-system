@@ -1,3 +1,132 @@
+# v5.10.0 (Wed Dec 02 2026)
+
+#### 🚀 Enhancement
+
+- Upgrade Packages [#545](https://github.com/UKHO/admiralty-design-system/pull/545) ([@UKHOGreg](https://github.com/UKHOGreg))
+
+#### Authors: 1
+
+- Greg Williams ([@UKHOGreg](https://github.com/UKHOGreg))
+
+---
+
+# v5.9.1 (Fri Nov 06 2026)
+
+#### 🐛 Bug Fix
+
+- Fixing the live message in the progress tracker [#541](https://github.com/UKHO/admiralty-design-system/pull/541) ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+
+#### Authors: 1
+
+- Tom Barham ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+
+---
+
+# v5.9.0 (Wed Sep 30 2026)
+
+#### 🚀 Enhancement
+
+- 286090 Sortable Column Functionality for Table Component [#496](https://github.com/UKHO/admiralty-design-system/pull/496) (mohamme15315@mastek.com [@lstevens98](https://github.com/lstevens98) [@mohamme15315](https://github.com/mohamme15315))
+- feat(table): add sortable and selective sortable table examples (mohamme15315@mastek.com)
+
+#### 🐛 Bug Fix
+
+- Merge branch 'next' into 299401-Make-modal-dialogue-component-responsive-on-mobile ([@lstevens98](https://github.com/lstevens98))
+- Merge branch 'next' into update-page-v5-9 ([@lstevens98](https://github.com/lstevens98))
+- Merge branch 'next' into 286090-sortable-column-functionality-for-table-component ([@lstevens98](https://github.com/lstevens98))
+- Merge branch 'main' into 266582-add-page-titles (mohamme15315@mastek.com)
+- 286085 Calendar Icon Not Visible In Dark Mode [#502](https://github.com/UKHO/admiralty-design-system/pull/502) (mohamme15315@mastek.com [@lstevens98](https://github.com/lstevens98) [@mohamme15315](https://github.com/mohamme15315))
+- Merge branch '299401-Make-modal-dialogue-component-responsive-on-mobile' of https://github.com/UKHO/admiralty-design-system into 299401-Make-modal-dialogue-component-responsive-on-mobile (mohamme15315@mastek.com)
+- Merge branch 'next' into 286085-calendar-icon-not-visible-in-dark-mode ([@lstevens98](https://github.com/lstevens98))
+- Merge branch 'main' into 286085-calendar-icon-not-visible-in-dark-mode ([@lstevens98](https://github.com/lstevens98))
+- Merge branch 'main' into 299401-Make-modal-dialogue-component-responsive-on-mobile ([@lstevens98](https://github.com/lstevens98))
+- chore: release v5.7.0 (mohamme15315@mastek.com)
+- Merge branch 'main' into 286085-calendar-icon-not-visible-in-dark-mode (mohamme15315@mastek.com)
+- refactor: rename allowSorting to sorting in AdmiraltyTable and related components (mohamme15315@mastek.com)
+
+#### Authors: 3
+
+- [@mohamme15315](https://github.com/mohamme15315)
+- Lewis Stevens ([@lstevens98](https://github.com/lstevens98))
+- Mohammed Khan (mohamme15315@mastek.com)
+
+---
+
+# v5.8.0 (Thu Jul 30 2026)
+
+#### 🐛 Bug Fix
+
+- Merge branch 'main' into add-5.6-5.7-pages ([@lstevens98](https://github.com/lstevens98))
+
+#### Authors: 1
+
+- Lewis Stevens ([@lstevens98](https://github.com/lstevens98))
+
+---
+
+# v5.7.0 (Tue Jun 23 2026)
+
+#### 🚀 Enhancement
+
+- 257753 Make Entire Colour Block Clickable to Improve Usability [#500](https://github.com/UKHO/admiralty-design-system/pull/500) (mohamme15315@mastek.com [@lstevens98](https://github.com/lstevens98) [@mohamme15315](https://github.com/mohamme15315))
+
+#### 🐛 Bug Fix
+
+- Merge branch '257753-make-entire-colour-block-clickable-to-improve-usability' of https://github.com/UKHO/admiralty-design-system into 257753-make-entire-colour-block-clickable-to-improve-usability (mohamme15315@mastek.com)
+- Make entire colour block clickable by adding accessibleLabel input and updating styles for improved usability (mohamme15315@mastek.com)
+- Refactor ColourBlockComponent to improve event handling and interaction logic (mohamme15315@mastek.com)
+
+#### Authors: 3
+
+- [@mohamme15315](https://github.com/mohamme15315)
+- Lewis Stevens ([@lstevens98](https://github.com/lstevens98))
+- Mohammed Khan (mohamme15315@mastek.com)
+
+---
+
+# v5.6.1 (Mon Jun 01 2026)
+
+#### 🐛 Bug Fix
+
+- Merge branch 'main' into updates-page-5.3 ([@lstevens98](https://github.com/lstevens98))
+
+#### Authors: 1
+
+- Lewis Stevens ([@lstevens98](https://github.com/lstevens98))
+
+---
+
+# v5.6.0 (Fri Apr 17 2026)
+
+#### 🚀 Enhancement
+
+- Add Tooltip Component [#439](https://github.com/UKHO/admiralty-design-system/pull/439) ([@developernm](https://github.com/developernm) [@ecstaticrainbow](https://github.com/ecstaticrainbow) [@lstevens98](https://github.com/lstevens98) mohamme15315@mastek.com)
+- Make Autocomplete Icon Dynamic [#480](https://github.com/UKHO/admiralty-design-system/pull/480) ([@lstevens98](https://github.com/lstevens98))
+- feat: tooltip modified ([@developernm](https://github.com/developernm))
+- feat: tooltip changes ([@developernm](https://github.com/developernm))
+- feat: tooltip logic ([@developernm](https://github.com/developernm))
+
+#### 🐛 Bug Fix
+
+- Merge branch 'next' into feat-tooltips ([@lstevens98](https://github.com/lstevens98))
+- Running a build to ensure up to date autogenerated files are checked in ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+- Merge branch 'main' into feat-tooltips ([@lstevens98](https://github.com/lstevens98))
+- Merge branch 'main' into dynamic-autocomplete-icon ([@lstevens98](https://github.com/lstevens98))
+- Refactor value accessor components: remove forwardRef usage and simplify event handling (mohamme15315@mastek.com)
+- Merge branch 'main' into feat-tooltips (mohamme15315@mastek.com)
+- add latest autogenerated files ([@lstevens98](https://github.com/lstevens98))
+- Merge branch 'feat-tooltips' of https://github.com/UKHO/admiralty-design-system into feat-tooltips (mohamme15315@mastek.com)
+- Merge branch 'next' into feat-tooltips ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+
+#### Authors: 4
+
+- [@developernm](https://github.com/developernm)
+- Lewis Stevens ([@lstevens98](https://github.com/lstevens98))
+- Mohammed Khan (mohamme15315@mastek.com)
+- Tom Barham ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+
+---
+
 # v5.5.2 (Wed Mar 25 2026)
 
 #### 🐛 Bug Fix

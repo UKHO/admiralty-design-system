@@ -19,6 +19,13 @@
 | `admiraltyTabSelected` |             | `CustomEvent<number>` |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ## CSS Custom Properties
 
 | Name                                                    | Description                                                |

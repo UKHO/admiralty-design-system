@@ -3,25 +3,25 @@ import { ThemeToggleComponent } from './theme-toggle';
 
 describe('admiralty-theme-toggle', () => {
   describe('rendering', () => {
+
     it('should render the theme toggle button', async () => {
       const page = await newSpecPage({
         components: [ThemeToggleComponent],
         html: `<admiralty-theme-toggle></admiralty-theme-toggle>`,
       });
-      expect(page.root).toEqualHtml(`
-        <admiralty-theme-toggle theme="auto">
-          <button aria-label="Toggle dark mode" class="theme-toggle light" type="button">
-            <span class="toggle-background-slider"></span>
-            <span class="toggle-icon sun-icon">
-              <admiralty-icon name="light-mode-outline"></admiralty-icon>
-            </span>
-            <span class="toggle-icon moon-icon">
-              <admiralty-icon name="dark-mode-outline"></admiralty-icon>
-            </span>
-          </button>
-        </admiralty-theme-toggle>
-      `);
+
+      const button = page.root.querySelector('button');
+
+      expect(button).toHaveClass('theme-toggle');
+      expect(button).toHaveClass('light');
+      expect(button.getAttribute('type')).toBe('button');
+      expect(button.getAttribute('aria-pressed')).toBe('false');
+
+      expect(button.getAttribute('aria-label')).toBe(
+        'Switch to dark mode (current: auto (light system preference))'
+      );
     });
+
 
     it('should have button type="button"', async () => {
       const page = await newSpecPage({
@@ -32,44 +32,53 @@ describe('admiralty-theme-toggle', () => {
       expect(button.type).toBe('button');
     });
 
-    it('should render toggle-background-slider span', async () => {
+    it('should apply the theme-toggle class that sizes the 44px touch target', async () => {
       const page = await newSpecPage({
         components: [ThemeToggleComponent],
         html: `<admiralty-theme-toggle></admiralty-theme-toggle>`,
       });
-      const slider = page.root.querySelector('.toggle-background-slider');
-      expect(slider).toBeTruthy();
+      const button = page.root.querySelector('button');
+      expect(button).toHaveClass('theme-toggle');
+      expect(button.getAttribute('aria-pressed')).toBe('false');
     });
 
-    it('should render sun and moon icons', async () => {
+    it('should render the desktop slider and both theme icons', async () => {
       const page = await newSpecPage({
         components: [ThemeToggleComponent],
         html: `<admiralty-theme-toggle></admiralty-theme-toggle>`,
       });
       const sunIcon = page.root.querySelector('.sun-icon admiralty-icon');
       const moonIcon = page.root.querySelector('.moon-icon admiralty-icon');
+      const slider = page.root.querySelector('.toggle-background-slider');
       expect(sunIcon).toBeTruthy();
       expect(moonIcon).toBeTruthy();
+      expect(slider).toBeTruthy();
       expect(sunIcon.getAttribute('name')).toBe('light-mode-outline');
       expect(moonIcon.getAttribute('name')).toBe('dark-mode-outline');
     });
 
-    it('should render with custom aria-label', async () => {
-      const page = await newSpecPage({
-        components: [ThemeToggleComponent],
-        html: `<admiralty-theme-toggle aria-label="Custom label"></admiralty-theme-toggle>`,
-      });
-      const button = page.root.querySelector('button');
-      expect(button.getAttribute('aria-label')).toBe('Custom label');
-    });
-
-    it('should use default aria-label', async () => {
+    it('should use computed default aria-label', async () => {
       const page = await newSpecPage({
         components: [ThemeToggleComponent],
         html: `<admiralty-theme-toggle></admiralty-theme-toggle>`,
       });
+
       const button = page.root.querySelector('button');
-      expect(button.getAttribute('aria-label')).toBe('Toggle dark mode');
+
+      expect(button.getAttribute('aria-label')).toMatch(
+        /Switch to dark mode \(current: .+\)/
+      );
+    });
+
+    it('should use custom aria-label when provided', async () => {
+      const page = await newSpecPage({
+        components: [ThemeToggleComponent],
+        html: `<admiralty-theme-toggle aria-label="Custom theme toggle"></admiralty-theme-toggle>`,
+      });
+
+      const button = page.root.querySelector('button');
+
+      expect(button.getAttribute('aria-label')).toBe('Custom theme toggle');
     });
   });
 
@@ -92,6 +101,10 @@ describe('admiralty-theme-toggle', () => {
       const button = page.root.querySelector('button');
       expect(button.classList.contains('dark')).toBe(true);
       expect(button.classList.contains('light')).toBe(false);
+      expect(button.getAttribute('aria-pressed')).toBe('true');
+      expect(button.getAttribute('aria-label')).toBe('Switch to light mode (current: dark)');
+      expect(page.root.querySelector('admiralty-icon[name="dark-mode-outline"]')).toBeTruthy();
+      expect(page.root.querySelector('admiralty-icon[name="light-mode-outline"]')).toBeTruthy();
     });
 
     it('should render as auto theme with light system preference', async () => {

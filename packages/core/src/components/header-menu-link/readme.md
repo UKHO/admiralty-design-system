@@ -22,6 +22,13 @@
 | `menuItemClick` | The event that is fired when a user clicks on the menu. | `CustomEvent<void>` |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ## CSS Custom Properties
 
 | Name                                                      | Description                                                       |

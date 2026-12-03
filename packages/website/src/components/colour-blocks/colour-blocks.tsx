@@ -8,9 +8,10 @@ export default function ColourBlocks() {
     <div className={styles.homePageContainer}>
       <div className={styles.latestUpdates}>
         <h2>Updates</h2>
-        <h3>Last Updated October 2025</h3>
-        <p>We released ADMIRALTY Design System update 5.0 on the 8th October 2025. This major update brings enhancements to typography, accessibility, and the website itself. It also introduces serveral new components, including a Pill, a Minified Footer, and new Icon Sidebar and Text Sidebar components.</p>
-      </div>
+        <h3>Last Updated June 2026</h3>
+        <p>We released ADMIRALTY Design System version 5.6.0. This update introduces a dedicated Dark Mode toggle, giving users explicit control over theme selection,
+          alongside new Tooltip and Progress Tracker components to support more intuitive and accessible user experiences.
+          It also enhances the Autocomplete component with configurable icons, providing greater flexibility.</p></div>
       <div className={styles.colourBlocksContainer}>
         <AdmiraltyColourBlock
           width={434}

@@ -1,10 +1,10 @@
 @import 'tab.vars';
 
-.tab-content {
+:host {
   display: none;
   font-weight: $tab-content-font-weight;
+}
 
-  &.active {
-    display: block;
-  }
+:host(.active) {
+  display: block;
 }

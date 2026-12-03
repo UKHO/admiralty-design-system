@@ -10,7 +10,7 @@ describe('admiralty-icon-side-bar-item', () => {
     expect(root).toEqualHtml(`
       <admiralty-icon-side-bar-item data-icon-side-bar-item-id="icon-side-bar-item-1">
         <li>
-          <a class="active icon-side-bar-item-link" id="icon-side-bar-item-anchor-1">
+          <a class="icon-side-bar-item-link" id="icon-side-bar-item-anchor-1">
             <div class="icon">
               <admiralty-icon></admiralty-icon>
             </div>
@@ -46,9 +46,9 @@ describe('admiralty-icon-side-bar-item', () => {
     });
 
     expect(page.root).toEqualHtml(`
-      <admiralty-icon-side-bar-item active="false" data-icon-side-bar-item-id="icon-side-bar-item-3" href="/test" item-text="Test">
+      <admiralty-icon-side-bar-item data-icon-side-bar-item-id="icon-side-bar-item-3" href="/test" item-text="Test">
         <li>
-          <a class="active icon-side-bar-item-link" href="/test" id="icon-side-bar-item-anchor-3">
+          <a class="icon-side-bar-item-link" href="/test" id="icon-side-bar-item-anchor-3">
             <div class="icon">
               <admiralty-icon></admiralty-icon>
             </div>

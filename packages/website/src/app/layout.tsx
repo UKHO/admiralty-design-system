@@ -6,14 +6,16 @@ import {
   AdmiraltyFooter,
   AdmiraltyHeader,
   AdmiraltyLink,
+  AdmiraltyThemeToggle,
   AdmiraltyTextSideBar,
   AdmiraltyTextSideBarItem,
   AdmiraltySkipLink,
 } from "@ukho/admiralty-react";
 import { useRouter } from "next/navigation";
-import { TextSideBarItemVariant } from "@ukho/admiralty-core";
+import type { TextSideBarItemVariant } from "@ukho/admiralty-core";
 import styles from "./styles.module.css";
 import { ThemeInitializer } from "./theme-initializer";
+import { PageTitleManager, updateDocumentTitle } from "./page-title-manager";
 
 const componentChildren: any[] = [
   { path: "/components/autocomplete", variant: "text", name: "Autocomplete" },
@@ -49,6 +51,7 @@ const componentChildren: any[] = [
   { path: "/components/theme-toggle", variant: "text", name: "Theme Toggle" },
   { path: "/components/textarea", variant: "text", name: "Textarea" },
   { path: "/components/text-side-bar", variant: "text", name: "Text Side Bar" },
+  { path: "/components/tooltip", variant: "text", name: "Tooltip" },
 ];
 
 const gettingStartedChildren: any[] = [
@@ -58,6 +61,13 @@ const gettingStartedChildren: any[] = [
   { path: "/getting-started/react", variant: "text", name: "React" },
   { path: "/getting-started/customising-components", variant: "text", name: "Customising" },
   { path: "/getting-started/migrating", variant: "text", name: "Migrating" },
+];
+
+const updatesChildren: any[] = [
+  { path: "/updates/v5-9", variant: "text", name: "v5.9.0" },
+  { path: "/updates/v5-6", variant: "text", name: "v5.6.0" },
+  { path: "/updates/v5-3", variant: "text", name: "v5.3.0" },
+  { path: "/updates/v5", variant: "text", name: "v5.0.0" },
 ];
 
 const principleChildren: any[] = [
@@ -72,7 +82,7 @@ const patternsChildren: any[] = [
   { name: "Page Not Found", variant: "text", path: "/patterns/page-not-found" },
   { name: "Service Unavailable", variant: "text", path: "/patterns/service-unavailable" },
   { name: "Service Error", variant: "text", path: "/patterns/service-error" },
-  { name: "Find a location", variant: "text", path: "/patterns/find-a-location " },
+  { name: "Find a location", variant: "text", path: "/patterns/find-a-location" },
   { name: "Data Collection", variant: "text", path: "/patterns/data-collection" },
 ];
 
@@ -94,13 +104,7 @@ const sideBarItems = [
     name: "Updates",
     variant: "expandable",
     slot: "items",
-    children: [
-      {
-        name: "v5.0.0",
-        variant: "text",
-        path: "/updates/v5",
-      },
-    ],
+    children: updatesChildren,
   },
   {
     name: "Components",
@@ -150,14 +154,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html lang="en">
+      <head>
+        <title>Admiralty Design System</title>
+      </head>
       <body>
         <ThemeInitializer />
+        <PageTitleManager />
         <div className={styles.pageWrapper}>
           <AdmiraltySkipLink href="#main-content"></AdmiraltySkipLink>
           <AdmiraltyHeader
             headerTitle="Design System"
-            onTitledClicked={() => router.push("/")}
-            logoImgUrl="/svg/Admiralty stacked logo.svg"></AdmiraltyHeader>
+            onTitledClicked={() => {
+              updateDocumentTitle("/");
+              router.push("/");
+            }}
+            logo-img-url="/svg/Admiralty stacked logo.svg">
+            <AdmiraltyThemeToggle slot="profile" className="header-theme-toggle"></AdmiraltyThemeToggle>
+          </AdmiraltyHeader>
           <div className={styles.splitContentWrapper}>
             <div className={styles.middle}>
               <AdmiraltyTextSideBar className={styles.sideBar} textSideBarWidth="250px" showLogo={false}>
@@ -167,15 +180,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     suppress-redirect="true"
                     variant={variant as TextSideBarItemVariant}
                     slot={slot}
-                    itemText={name}>
-                    {children.map(({ name, variant, path }) => (
+                    item-text={name}>
+                    {children.map(({ name, path }) => (
                       <AdmiraltyTextSideBarItem
                         key={name}
-                        onTextSideBarItemClick={() => router.push(path)}
+                        item-text={name}
                         suppress-redirect="true"
-                        variant={variant as TextSideBarItemVariant}
+                        variant="text"
                         href={path}
-                        itemText={name}></AdmiraltyTextSideBarItem>
+                        onTextSideBarItemClick={() => {
+                          updateDocumentTitle(path);
+                          router.push(path);
+                        }}></AdmiraltyTextSideBarItem>
                     ))}
                   </AdmiraltyTextSideBarItem>
                 ))}
@@ -185,7 +201,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </main>
             </div>
             <div>
-              <AdmiraltyFooter className={styles.pageFooter} imageSrc="/svg/UKHO linear logo.svg">
+              <AdmiraltyFooter className={styles.pageFooter} image-src="/svg/UKHO linear logo.svg">
                 <AdmiraltyLink href="https://www.admiralty.co.uk/privacy-policy" new-tab="true">
                   Privacy Policy
                 </AdmiraltyLink>

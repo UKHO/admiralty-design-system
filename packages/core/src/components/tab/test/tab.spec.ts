@@ -8,11 +8,10 @@ describe('admiratly-tab', () => {
       html: `<admiralty-tab></admiralty-tab>`,
     });
     expect(page.root).toMatchInlineSnapshot(`
-      <admiralty-tab>
-        <!---->
-        <div aria-labelledby="" class="tab-content" role="tabpanel" tabindex="-1"></div>
-      </admiralty-tab>
-    `);
+<admiralty-tab aria-labelledby="" class="tab-content" role="tabpanel" tabindex="-1">
+  <!---->
+</admiralty-tab>
+`);
   });
 
   it('renders with content', async () => {
@@ -21,10 +20,9 @@ describe('admiratly-tab', () => {
       html: `<admiralty-tab label="lbl"></admiralty-tab>`,
     });
     expect(page.root).toMatchInlineSnapshot(`
-      <admiralty-tab label="lbl">
-        <!---->
-        <div aria-labelledby="" class="tab-content" role="tabpanel" tabindex="-1"></div>
-      </admiralty-tab>
-    `);
+<admiralty-tab aria-labelledby="" class="tab-content" label="lbl" role="tabpanel" tabindex="-1">
+  <!---->
+</admiralty-tab>
+`);
   });
 });

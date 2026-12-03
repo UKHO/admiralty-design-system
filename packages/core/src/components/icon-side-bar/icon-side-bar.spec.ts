@@ -65,7 +65,7 @@ describe('admiralty-icon-side-bar', () => {
           <ul>
             <admiralty-icon-side-bar-item data-icon-side-bar-item-id="icon-side-bar-item-1" item-text="Test" slot="items">
               <li>
-                <a class="active icon-side-bar-item-link" id="icon-side-bar-item-anchor-1">
+                <a class="icon-side-bar-item-link" id="icon-side-bar-item-anchor-1">
                   <div class="icon">
                     <admiralty-icon></admiralty-icon>
                   </div>
@@ -97,7 +97,7 @@ describe('admiralty-icon-side-bar', () => {
           <ul>
             <admiralty-icon-side-bar-item data-icon-side-bar-item-id="icon-side-bar-item-2" item-text="Test 1" slot="items">
               <li>
-                <a class="active icon-side-bar-item-link" id="icon-side-bar-item-anchor-2">
+                <a class="icon-side-bar-item-link" id="icon-side-bar-item-anchor-2">
                   <div class="icon">
                     <admiralty-icon></admiralty-icon>
                   </div>
@@ -107,7 +107,7 @@ describe('admiralty-icon-side-bar', () => {
             </admiralty-icon-side-bar-item>
             <admiralty-icon-side-bar-item data-icon-side-bar-item-id="icon-side-bar-item-3" item-text="Test 2" slot="items">
               <li>
-                <a class="active icon-side-bar-item-link" id="icon-side-bar-item-anchor-3">
+                <a class="icon-side-bar-item-link" id="icon-side-bar-item-anchor-3">
                   <div class="icon">
                     <admiralty-icon></admiralty-icon>
                  </div>
@@ -117,7 +117,7 @@ describe('admiralty-icon-side-bar', () => {
             </admiralty-icon-side-bar-item>
             <admiralty-icon-side-bar-item data-icon-side-bar-item-id="icon-side-bar-item-4" item-text="Test 3" slot="items">
               <li>
-                <a class="active icon-side-bar-item-link" id="icon-side-bar-item-anchor-4">
+                <a class="icon-side-bar-item-link" id="icon-side-bar-item-anchor-4">
                   <div class="icon">
                     <admiralty-icon></admiralty-icon>
                   </div>
@@ -148,7 +148,7 @@ describe('admiralty-icon-side-bar', () => {
           <ul>
             <admiralty-icon-side-bar-item data-icon-side-bar-item-id="icon-side-bar-item-5" item-text="Test" slot="items">
               <li>
-                <a class="active icon-side-bar-item-link" id="icon-side-bar-item-anchor-5">
+                <a class="icon-side-bar-item-link" id="icon-side-bar-item-anchor-5">
                   <div class="icon">
                     <admiralty-icon></admiralty-icon>
                   </div>
@@ -160,7 +160,7 @@ describe('admiralty-icon-side-bar', () => {
           <ul>
             <admiralty-icon-side-bar-item data-icon-side-bar-item-id="icon-side-bar-item-6" item-text="Footer Test" slot="footer">
               <li>
-                <a class="active icon-side-bar-item-link" id="icon-side-bar-item-anchor-6">
+                <a class="icon-side-bar-item-link" id="icon-side-bar-item-anchor-6">
                   <div class="icon">
                     <admiralty-icon></admiralty-icon>
                   </div>

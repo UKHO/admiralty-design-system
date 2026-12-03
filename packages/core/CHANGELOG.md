@@ -1,3 +1,200 @@
+# v5.10.1 (Wed Dec 02 2026)
+
+#### 🐛 Bug Fix
+
+- fix: skip link fails AA contrast checker in dark mode [#548](https://github.com/UKHO/admiralty-design-system/pull/548) ([@UKHOGreg](https://github.com/UKHOGreg))
+
+#### Authors: 1
+
+- Greg Williams ([@UKHOGreg](https://github.com/UKHOGreg))
+
+---
+
+# v5.10.0 (Wed Dec 02 2026)
+
+#### 🚀 Enhancement
+
+- Upgrade Packages [#545](https://github.com/UKHO/admiralty-design-system/pull/545) ([@UKHOGreg](https://github.com/UKHOGreg))
+
+#### 🐛 Bug Fix
+
+- updating github workflows to the latest versions [#543](https://github.com/UKHO/admiralty-design-system/pull/543) ([@ecstaticrainbow](https://github.com/ecstaticrainbow) [@UKHOGreg](https://github.com/UKHOGreg))
+
+#### Authors: 2
+
+- Greg Williams ([@UKHOGreg](https://github.com/UKHOGreg))
+- Tom Barham ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+
+---
+
+# v5.9.1 (Fri Nov 06 2026)
+
+#### 🐛 Bug Fix
+
+- Fixing the live message in the progress tracker [#541](https://github.com/UKHO/admiralty-design-system/pull/541) ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+
+#### 🔩 Dependency Updates
+
+- Upgrading storybook to the latest version [#540](https://github.com/UKHO/admiralty-design-system/pull/540) ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+
+#### Authors: 1
+
+- Tom Barham ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+
+---
+
+# v5.9.0 (Wed Sep 30 2026)
+
+#### 🚀 Enhancement
+
+- Make Modal Dialog Component Responsive on Mobile [#516](https://github.com/UKHO/admiralty-design-system/pull/516) (mohamme15315@mastek.com [@lstevens98](https://github.com/lstevens98))
+- 286090 Sortable Column Functionality for Table Component [#496](https://github.com/UKHO/admiralty-design-system/pull/496) (mohamme15315@mastek.com [@lstevens98](https://github.com/lstevens98) [@mohamme15315](https://github.com/mohamme15315))
+- feat(table): add end-to-end tests for admiralty-table component (mohamme15315@mastek.com)
+- feat(table): add sortable and selective sortable table examples (mohamme15315@mastek.com)
+
+#### 🐛 Bug Fix
+
+- Merge branch 'next' into 299401-Make-modal-dialogue-component-responsive-on-mobile ([@lstevens98](https://github.com/lstevens98))
+- Merge branch 'next' into update-page-v5-9 ([@lstevens98](https://github.com/lstevens98))
+- Merge branch 'update-page-v5-9' of https://github.com/UKHO/admiralty-design-system into update-page-v5-9 ([@lstevens98](https://github.com/lstevens98))
+- Merge branch 'next' into 286090-sortable-column-functionality-for-table-component ([@lstevens98](https://github.com/lstevens98))
+- Make Dark Mode Toggle Mobile Friendly [#523](https://github.com/UKHO/admiralty-design-system/pull/523) (mohamme15315@mastek.com [@lstevens98](https://github.com/lstevens98) [@mohamme15315](https://github.com/mohamme15315))
+- Merge branch 'next' into 301471-Make-dark-mode-toggle-mobile-friendly ([@lstevens98](https://github.com/lstevens98))
+- Enhance mobile menu toggle accessibility and styling (mohamme15315@mastek.com)
+- Refactor header profile rendering for improved structure and consistency (mohamme15315@mastek.com)
+- Merge branch 'next' into 266582-add-page-titles ([@lstevens98](https://github.com/lstevens98))
+- Make dark mode toggle mobile-friendly and improve accessibility (mohamme15315@mastek.com)
+- Merge branch 'main' into 266582-add-page-titles (mohamme15315@mastek.com)
+- 286085 Calendar Icon Not Visible In Dark Mode [#502](https://github.com/UKHO/admiralty-design-system/pull/502) (mohamme15315@mastek.com [@lstevens98](https://github.com/lstevens98) [@mohamme15315](https://github.com/mohamme15315))
+- Enhance modal dialog responsiveness: update action layout handling and improve README for keyboard navigation (mohamme15315@mastek.com)
+- Enhance modal dialog responsiveness: refactor viewport detection and action layout for mobile (mohamme15315@mastek.com)
+- Merge branch '299401-Make-modal-dialogue-component-responsive-on-mobile' of https://github.com/UKHO/admiralty-design-system into 299401-Make-modal-dialogue-component-responsive-on-mobile (mohamme15315@mastek.com)
+- Refactor modal dialog component: remove unused escape key handling and update README for clarity (mohamme15315@mastek.com)
+- Merge branch 'next' into 286085-calendar-icon-not-visible-in-dark-mode ([@lstevens98](https://github.com/lstevens98))
+- Merge branch 'main' into 286085-calendar-icon-not-visible-in-dark-mode ([@lstevens98](https://github.com/lstevens98))
+- Merge branch 'main' into 299401-Make-modal-dialogue-component-responsive-on-mobile ([@lstevens98](https://github.com/lstevens98))
+- Make modal dialog component responsive on mobile (mohamme15315@mastek.com)
+- chore: release v5.7.0 (mohamme15315@mastek.com)
+- Fix dark mode styles for number and password inputs (mohamme15315@mastek.com)
+- Enhance input styles for dark mode support and improve password toggle functionality (mohamme15315@mastek.com)
+- Merge branch 'main' into 286085-calendar-icon-not-visible-in-dark-mode (mohamme15315@mastek.com)
+- Add native icon filter support for date/time/number inputs in dark mode (mohamme15315@mastek.com)
+- fix(table-header-cell): ensure aria-sort attribute is awaited in tests and add button type for accessibility (mohamme15315@mastek.com)
+- refactor: rename allowSorting to sorting in AdmiraltyTable and related components (mohamme15315@mastek.com)
+
+#### Authors: 3
+
+- [@mohamme15315](https://github.com/mohamme15315)
+- Lewis Stevens ([@lstevens98](https://github.com/lstevens98))
+- Mohammed Khan (mohamme15315@mastek.com)
+
+---
+
+# v5.8.0 (Thu Jul 30 2026)
+
+#### 🚀 Enhancement
+
+- Dynamic Progress Tracker Headings [#510](https://github.com/UKHO/admiralty-design-system/pull/510) ([@lstevens98](https://github.com/lstevens98))
+
+#### 🐛 Bug Fix
+
+- read the step property first to fix failing test ([@lstevens98](https://github.com/lstevens98))
+- make headers dynamically buttons ([@lstevens98](https://github.com/lstevens98))
+- Merge branch 'main' into add-5.6-5.7-pages ([@lstevens98](https://github.com/lstevens98))
+
+#### Authors: 1
+
+- Lewis Stevens ([@lstevens98](https://github.com/lstevens98))
+
+---
+
+# v5.7.0 (Tue Jun 23 2026)
+
+#### 🚀 Enhancement
+
+- 257753 Make Entire Colour Block Clickable to Improve Usability [#500](https://github.com/UKHO/admiralty-design-system/pull/500) (mohamme15315@mastek.com [@lstevens98](https://github.com/lstevens98) [@mohamme15315](https://github.com/mohamme15315))
+
+#### 🐛 Bug Fix
+
+- Update colour block styles to ensure correct primary color variables for improved consistency (mohamme15315@mastek.com)
+- Merge branch '257753-make-entire-colour-block-clickable-to-improve-usability' of https://github.com/UKHO/admiralty-design-system into 257753-make-entire-colour-block-clickable-to-improve-usability (mohamme15315@mastek.com)
+- Make entire colour block clickable by adding accessibleLabel input and updating styles for improved usability (mohamme15315@mastek.com)
+- Add accessibleLabel property to ColourBlockComponent for improved accessibility (mohamme15315@mastek.com)
+- Refactor ColourBlockComponent to remove unnecessary white-text class for improved styling consistency (mohamme15315@mastek.com)
+- Implement code changes to enhance functionality and improve performance (mohamme15315@mastek.com)
+- Refactor ColourBlockComponent to improve event handling and interaction logic (mohamme15315@mastek.com)
+- Update bright blue text colour to improve contrast in colour blocks (mohamme15315@mastek.com)
+- Make entire colour block clickable to improve usability and accessibility (mohamme15315@mastek.com)
+
+#### Authors: 3
+
+- [@mohamme15315](https://github.com/mohamme15315)
+- Lewis Stevens ([@lstevens98](https://github.com/lstevens98))
+- Mohammed Khan (mohamme15315@mastek.com)
+
+---
+
+# v5.6.1 (Mon Jun 01 2026)
+
+#### 🐛 Bug Fix
+
+- Accessibility fixes [#497](https://github.com/UKHO/admiralty-design-system/pull/497) ([@lstevens98](https://github.com/lstevens98))
+- New test for dynamic aria label ([@lstevens98](https://github.com/lstevens98))
+- Remove expect radiogroup to fix tests ([@lstevens98](https://github.com/lstevens98))
+- Update theme toggle tests to check for new label ([@lstevens98](https://github.com/lstevens98))
+- Update radio-group component to remove radiogroup role ([@lstevens98](https://github.com/lstevens98))
+- Update Theme Toggle to read out current theme in aria label ([@lstevens98](https://github.com/lstevens98))
+- Merge branch 'main' into updates-page-5.3 ([@lstevens98](https://github.com/lstevens98))
+
+#### Authors: 1
+
+- Lewis Stevens ([@lstevens98](https://github.com/lstevens98))
+
+---
+
+# v5.6.0 (Fri Apr 17 2026)
+
+#### 🚀 Enhancement
+
+- Add Tooltip Component [#439](https://github.com/UKHO/admiralty-design-system/pull/439) ([@developernm](https://github.com/developernm) [@ecstaticrainbow](https://github.com/ecstaticrainbow) [@lstevens98](https://github.com/lstevens98) mohamme15315@mastek.com)
+- Make Autocomplete Icon Dynamic [#480](https://github.com/UKHO/admiralty-design-system/pull/480) ([@lstevens98](https://github.com/lstevens98))
+- feat: updated tooltip css ([@developernm](https://github.com/developernm))
+- feat: updated website ([@developernm](https://github.com/developernm))
+- feat: update rich tooltip and fixed bugs ([@developernm](https://github.com/developernm))
+- feat: logic to handle off screen ([@developernm](https://github.com/developernm))
+- feat: update tooltip logic ([@developernm](https://github.com/developernm))
+- feat: tooltip modified ([@developernm](https://github.com/developernm))
+- feat: tooltip changes ([@developernm](https://github.com/developernm))
+- feat: tooltip logic ([@developernm](https://github.com/developernm))
+- feat: tool tips ([@developernm](https://github.com/developernm))
+
+#### 🐛 Bug Fix
+
+- Merge branch 'next' into feat-tooltips ([@lstevens98](https://github.com/lstevens98))
+- style: update tooltip styles to use variables for colors and improve formatting (mohamme15315@mastek.com)
+- Running a build to ensure up to date autogenerated files are checked in ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+- Merge branch 'main' into feat-tooltips ([@lstevens98](https://github.com/lstevens98))
+- Fix comments ([@lstevens98](https://github.com/lstevens98))
+- Merge branch 'main' into dynamic-autocomplete-icon ([@lstevens98](https://github.com/lstevens98))
+- Merge branch 'main' into feat-tooltips (mohamme15315@mastek.com)
+- add latest autogenerated files ([@lstevens98](https://github.com/lstevens98))
+- Update component to allow for custom icon ([@lstevens98](https://github.com/lstevens98))
+- Update tooltip readme formatting and adjust CSS for dark mode theme toggle (mohamme15315@mastek.com)
+- Refactor tooltip component: update structure, improve accessibility, and enhance positioning logic (mohamme15315@mastek.com)
+- Add end-to-end and unit tests for tooltip component functionality (mohamme15315@mastek.com)
+- Merge branch 'feat-tooltips' of https://github.com/UKHO/admiralty-design-system into feat-tooltips (mohamme15315@mastek.com)
+- Refactor tooltip component for improved event handling and code consistency (mohamme15315@mastek.com)
+- Merge branch 'next' into feat-tooltips ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+
+#### Authors: 4
+
+- [@developernm](https://github.com/developernm)
+- Lewis Stevens ([@lstevens98](https://github.com/lstevens98))
+- Mohammed Khan (mohamme15315@mastek.com)
+- Tom Barham ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+
+---
+
 # v5.5.3 (Mon Mar 30 2026)
 
 #### 🐛 Bug Fix

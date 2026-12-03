@@ -1,3 +1,158 @@
+# v5.10.1 (Wed Dec 02 2026)
+
+#### 🐛 Bug Fix
+
+- `@ukho/admiralty-core`
+  - fix: skip link fails AA contrast checker in dark mode [#548](https://github.com/UKHO/admiralty-design-system/pull/548) ([@UKHOGreg](https://github.com/UKHOGreg))
+
+#### Authors: 1
+
+- Greg Williams ([@UKHOGreg](https://github.com/UKHOGreg))
+
+---
+
+# v5.10.0 (Wed Dec 02 2026)
+
+#### 🚀 Enhancement
+
+- `@ukho/admiralty-angular`, `@ukho/admiralty-core`, `@ukho-internal/admiralty-docs`, `@ukho/admiralty-react`, `test-app`, `website`
+  - Upgrade Packages [#545](https://github.com/UKHO/admiralty-design-system/pull/545) ([@UKHOGreg](https://github.com/UKHOGreg))
+
+#### 🐛 Bug Fix
+
+- `@ukho/admiralty-core`
+  - updating github workflows to the latest versions [#543](https://github.com/UKHO/admiralty-design-system/pull/543) ([@ecstaticrainbow](https://github.com/ecstaticrainbow) [@UKHOGreg](https://github.com/UKHOGreg))
+
+#### Authors: 2
+
+- Greg Williams ([@UKHOGreg](https://github.com/UKHOGreg))
+- Tom Barham ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+
+---
+
+# v5.9.1 (Fri Nov 06 2026)
+
+#### 🐛 Bug Fix
+
+- Automatic release [#531](https://github.com/UKHO/admiralty-design-system/pull/531) ([@lstevens98](https://github.com/lstevens98) [@github-actions[bot]](https://github.com/github-actions[bot]))
+- `@ukho/admiralty-angular`, `@ukho/admiralty-core`, `@ukho/admiralty-react`
+  - Fixing the live message in the progress tracker [#541](https://github.com/UKHO/admiralty-design-system/pull/541) ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+
+#### 🔩 Dependency Updates
+
+- `@ukho/admiralty-core`
+  - Upgrading storybook to the latest version [#540](https://github.com/UKHO/admiralty-design-system/pull/540) ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+
+#### Authors: 3
+
+- [@github-actions[bot]](https://github.com/github-actions[bot])
+- Lewis Stevens ([@lstevens98](https://github.com/lstevens98))
+- Tom Barham ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+
+---
+
+# v5.9.0 (Wed Sep 30 2026)
+
+#### 🚀 Enhancement
+
+- `@ukho/admiralty-core`, `website`
+  - Make Modal Dialog Component Responsive on Mobile [#516](https://github.com/UKHO/admiralty-design-system/pull/516) (mohamme15315@mastek.com [@lstevens98](https://github.com/lstevens98))
+- `@ukho/admiralty-angular`, `@ukho/admiralty-core`, `@ukho-internal/admiralty-docs`, `@ukho/admiralty-react`, `website`
+  - 286090 Sortable Column Functionality for Table Component [#496](https://github.com/UKHO/admiralty-design-system/pull/496) (mohamme15315@mastek.com [@lstevens98](https://github.com/lstevens98) [@mohamme15315](https://github.com/mohamme15315))
+
+#### 🐛 Bug Fix
+
+- `website`
+  - Update page v5.9 [#528](https://github.com/UKHO/admiralty-design-system/pull/528) ([@lstevens98](https://github.com/lstevens98))
+  - 266582 Add Page Titles [#522](https://github.com/UKHO/admiralty-design-system/pull/522) (mohamme15315@mastek.com [@lstevens98](https://github.com/lstevens98) [@mohamme15315](https://github.com/mohamme15315))
+  - 257754 make copy button for code snippets persistent and add standard copy icon [#509](https://github.com/UKHO/admiralty-design-system/pull/509) (mohamme15315@mastek.com [@lstevens98](https://github.com/lstevens98) [@mohamme15315](https://github.com/mohamme15315))
+  - 218859 [BUG] Bullet point text wrapping [#511](https://github.com/UKHO/admiralty-design-system/pull/511) (mohamme15315@mastek.com [@mohamme15315](https://github.com/mohamme15315))
+- `@ukho/admiralty-core`
+  - Make Dark Mode Toggle Mobile Friendly [#523](https://github.com/UKHO/admiralty-design-system/pull/523) (mohamme15315@mastek.com [@lstevens98](https://github.com/lstevens98) [@mohamme15315](https://github.com/mohamme15315))
+- `@ukho/admiralty-angular`, `@ukho/admiralty-core`, `@ukho-internal/admiralty-docs`, `@ukho/admiralty-react`, `test-app`, `website`
+  - 286085 Calendar Icon Not Visible In Dark Mode [#502](https://github.com/UKHO/admiralty-design-system/pull/502) (mohamme15315@mastek.com [@lstevens98](https://github.com/lstevens98) [@mohamme15315](https://github.com/mohamme15315))
+
+#### Authors: 3
+
+- [@mohamme15315](https://github.com/mohamme15315)
+- Lewis Stevens ([@lstevens98](https://github.com/lstevens98))
+- Mohammed Khan (mohamme15315@mastek.com)
+
+---
+
+# v5.8.0 (Thu Jul 30 2026)
+
+#### 🚀 Enhancement
+
+- `@ukho/admiralty-core`, `website`
+  - Dynamic Progress Tracker Headings [#510](https://github.com/UKHO/admiralty-design-system/pull/510) ([@lstevens98](https://github.com/lstevens98))
+
+#### 📝 Documentation
+
+- `website`
+  - 5.6 Updates Page [#508](https://github.com/UKHO/admiralty-design-system/pull/508) ([@lstevens98](https://github.com/lstevens98))
+
+#### Authors: 1
+
+- Lewis Stevens ([@lstevens98](https://github.com/lstevens98))
+
+---
+
+# v5.7.0 (Tue Jun 23 2026)
+
+#### 🚀 Enhancement
+
+- `@ukho/admiralty-angular`, `@ukho/admiralty-core`, `website`
+  - 257753 Make Entire Colour Block Clickable to Improve Usability [#500](https://github.com/UKHO/admiralty-design-system/pull/500) (mohamme15315@mastek.com [@lstevens98](https://github.com/lstevens98) [@mohamme15315](https://github.com/mohamme15315))
+
+#### Authors: 3
+
+- [@mohamme15315](https://github.com/mohamme15315)
+- Lewis Stevens ([@lstevens98](https://github.com/lstevens98))
+- Mohammed Khan (mohamme15315@mastek.com)
+
+---
+
+# v5.6.1 (Mon Jun 01 2026)
+
+#### 🐛 Bug Fix
+
+- `@ukho/admiralty-core`
+  - Accessibility fixes [#497](https://github.com/UKHO/admiralty-design-system/pull/497) ([@lstevens98](https://github.com/lstevens98))
+- `website`
+  - Add darkmode toggle to header on docs site [#494](https://github.com/UKHO/admiralty-design-system/pull/494) (mohamme15315@mastek.com [@lstevens98](https://github.com/lstevens98) [@mohamme15315](https://github.com/mohamme15315))
+  - Add pages for Update 5.3 [#457](https://github.com/UKHO/admiralty-design-system/pull/457) ([@lstevens98](https://github.com/lstevens98))
+
+#### Authors: 3
+
+- [@mohamme15315](https://github.com/mohamme15315)
+- Lewis Stevens ([@lstevens98](https://github.com/lstevens98))
+- Mohammed Khan (mohamme15315@mastek.com)
+
+---
+
+# v5.6.0 (Fri Apr 17 2026)
+
+#### 🚀 Enhancement
+
+- `@ukho/admiralty-angular`, `@ukho/admiralty-core`, `@ukho-internal/admiralty-docs`, `@ukho/admiralty-react`, `test-app`, `website`
+  - Add Tooltip Component [#439](https://github.com/UKHO/admiralty-design-system/pull/439) ([@developernm](https://github.com/developernm) [@ecstaticrainbow](https://github.com/ecstaticrainbow) [@lstevens98](https://github.com/lstevens98) mohamme15315@mastek.com)
+- `@ukho/admiralty-angular`, `@ukho/admiralty-core`, `@ukho/admiralty-react`, `website`
+  - Make Autocomplete Icon Dynamic [#480](https://github.com/UKHO/admiralty-design-system/pull/480) ([@lstevens98](https://github.com/lstevens98))
+
+#### 🐛 Bug Fix
+
+- Update deploy permissions for issues and pull requests [#484](https://github.com/UKHO/admiralty-design-system/pull/484) ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+
+#### Authors: 4
+
+- [@developernm](https://github.com/developernm)
+- Lewis Stevens ([@lstevens98](https://github.com/lstevens98))
+- Mohammed Khan (mohamme15315@mastek.com)
+- Tom Barham ([@ecstaticrainbow](https://github.com/ecstaticrainbow))
+
+---
+
 # v5.5.3 (Mon Mar 30 2026)
 
 #### 🐛 Bug Fix
