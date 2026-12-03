@@ -9,7 +9,7 @@ import { ButtonVariant } from './button.types';
 export class ButtonComponent {
   @Element() el: HTMLElement;
   /**
-   * The type of button to render. Valid values are `primary`, `secondary`, `warning`, `text` and `icon`.
+   * The type of button to render. Valid values are `primary`, `secondary`, `warning`, `text`, `icon` and `icon-secondary`.
    * Default value is `primary`.
    */
   @Prop() variant: ButtonVariant = 'primary';
@@ -22,13 +22,12 @@ export class ButtonComponent {
    */
   @Prop({ reflect: true }) disabled = false;
   /**
-   * The default behavior of the button. Valid values are `button`, `submit` and `reset`.
-   * Default value is `submit`.
+   * Whether the button is rendered without a border.
    */
-
   @Prop() borderless = false;
   /**
-   * Default value is false
+   * The default behavior of the button. Valid values are `button`, `submit` and `reset`.
+   * Default value is `submit`.
    */
   @Prop() type: 'button' | 'submit' | 'reset' = 'submit';
   /**

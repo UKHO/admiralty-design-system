@@ -164,7 +164,7 @@ export namespace Components {
     }
     interface AdmiraltyButton {
         /**
-          * The default behavior of the button. Valid values are `button`, `submit` and `reset`. Default value is `submit`.
+          * Whether the button is rendered without a border.
           * @default false
          */
         "borderless": boolean;
@@ -186,7 +186,7 @@ export namespace Components {
          */
         "name": string;
         /**
-          * Default value is false
+          * The default behavior of the button. Valid values are `button`, `submit` and `reset`. Default value is `submit`.
           * @default 'submit'
          */
         "type": 'button' | 'submit' | 'reset';
@@ -195,7 +195,7 @@ export namespace Components {
          */
         "value": string;
         /**
-          * The type of button to render. Valid values are `primary`, `secondary`, `warning`, `text` and `icon`. Default value is `primary`.
+          * The type of button to render. Valid values are `primary`, `secondary`, `warning`, `text`, `icon` and `icon-secondary`. Default value is `primary`.
           * @default 'primary'
          */
         "variant": ButtonVariant;
@@ -839,7 +839,7 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
-          * The text that will be used as a field label.
+          * The hint text displayed alongside the field.
           * @default null
          */
         "hint": string;
@@ -2090,7 +2090,7 @@ declare namespace LocalJSX {
     }
     interface AdmiraltyButton {
         /**
-          * The default behavior of the button. Valid values are `button`, `submit` and `reset`. Default value is `submit`.
+          * Whether the button is rendered without a border.
           * @default false
          */
         "borderless"?: boolean;
@@ -2112,7 +2112,7 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
-          * Default value is false
+          * The default behavior of the button. Valid values are `button`, `submit` and `reset`. Default value is `submit`.
           * @default 'submit'
          */
         "type"?: 'button' | 'submit' | 'reset';
@@ -2121,7 +2121,7 @@ declare namespace LocalJSX {
          */
         "value"?: string;
         /**
-          * The type of button to render. Valid values are `primary`, `secondary`, `warning`, `text` and `icon`. Default value is `primary`.
+          * The type of button to render. Valid values are `primary`, `secondary`, `warning`, `text`, `icon` and `icon-secondary`. Default value is `primary`.
           * @default 'primary'
          */
         "variant"?: ButtonVariant;
@@ -2875,7 +2875,7 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
-          * The text that will be used as a field label.
+          * The hint text displayed alongside the field.
           * @default null
          */
         "hint"?: string;

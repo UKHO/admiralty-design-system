@@ -24,7 +24,7 @@ export class SelectComponent {
    */
   @Prop() invalidMessage: string = null;
   /**
-   * The text that will be used as a field label.
+   * The hint text displayed alongside the field.
    */
   @Prop() hint: string = null;
   /**
