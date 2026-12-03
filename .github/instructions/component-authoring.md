@@ -6,8 +6,7 @@ Use this file when adding or changing UI component behavior.
 - Implement new behavior in Stencil first: `packages/core/src/components/**`.
 - Follow existing custom event names:
   - `admiraltyInput` for text/number input patterns
-  - `admiraltyChange` for select/checkbox/radio-group patterns
-  - `admiraltyRadioChange` for radio patterns
+  - `admiraltyChange` for select/checkbox/radio/radio-group patterns
 - Use `@Watch` for prop-driven state sync where applicable (see `packages/core/src/components/input/input.tsx` and `packages/core/src/components/radio/radio.tsx`).
 
 ## Angular integration
@@ -23,4 +22,3 @@ Use this file when adding or changing UI component behavior.
 - `packages/angular/src/lib/stencil-generated/*`
 - `packages/react/lib/*`
 - `packages/docs/components/*`
-

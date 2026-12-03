@@ -15,7 +15,7 @@ This is a pnpm + Nx monorepo for the ADMIRALTY Design System. `packages/core` (S
 
 - Use scoped guidance in `.github/instructions/README.md` and the linked files there when the task is domain-specific.
 - Always implement new component logic in `packages/core/src/components/**` as a Stencil component first.
-- Use ADMIRALTY custom events: `admiraltyInput` (text/number inputs), `admiraltyChange` (select/checkbox/radio-group), `admiraltyRadioChange` (radio). Do not invent new event names.
+- Use ADMIRALTY custom events: `admiraltyInput` (text/number inputs) and `admiraltyChange` (select/checkbox/radio/radio-group). Do not invent new event names.
 - Use `@Watch` for prop-driven state sync (see `input.tsx`, `radio.tsx`).
 - Angular form controls need a `ValueAccessorConfig` entry in `stencil.config.ts`.
 - Always import BOTH: `@ukho/admiralty-core/styles/admiralty.bundle.css` AND `@ukho/admiralty-core/themes/default.css`.
@@ -46,4 +46,3 @@ cd packages/website && pnpm dev
 - `packages/angular/src/lib/stencil-generated/*`
 - `packages/react/lib/*`
 - `packages/docs/components/*`
-

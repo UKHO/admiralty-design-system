@@ -30,7 +30,8 @@ Once you have all answers, generate the following files. Use the patterns from `
 - `render()` returning JSX with a `<Host>` wrapper
 
 **`packages/core/src/components/{name}/{name}.scss`**
-- Empty scaffold with a `:host` block and a comment referencing `{name}.vars.scss`
+- Import `{name}.vars.scss` with `@import '{name}.vars';`
+- Include a `:host` block for component styles
 
 **`packages/core/src/components/{name}/{name}.vars.scss`**
 - CSS custom property declarations (`--admiralty-{name}-*`) for any themeable values
