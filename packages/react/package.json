@@ -14,7 +14,7 @@
     "dist"
   ],
   "dependencies": {
-    "@stencil/react-output-target": "^1.8.1",
+    "@stencil/react-output-target": "^1.8.2",
     "@ukho/admiralty-core": "workspace:*"
   },
   "peerDependencies": {
